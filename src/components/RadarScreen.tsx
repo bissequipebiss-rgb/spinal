@@ -294,7 +294,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
       </div>
 
       {/* 2. HERO: "O que você precisa conferir hoje?" + 4 Sugestões de Atalho */}
-      <section className="bg-gradient-to-br from-[#0A192F] via-[#0F2942] to-[#1E3A8A] text-white rounded-2xl p-6 shadow-md space-y-4">
+      <section className="bg-[#0A192F] text-white rounded-2xl p-6 space-y-4">
         <div className="space-y-1">
           <h2 className="text-xl md:text-2xl font-editorial font-semibold text-white">
             O que você precisa conferir hoje?

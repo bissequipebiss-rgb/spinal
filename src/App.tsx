@@ -12,6 +12,8 @@ import {
   AlertCircle,
   Sparkles,
   SlidersHorizontal,
+  LogOut,
+  type LucideIcon,
 } from 'lucide-react';
 import {
   createInitialGovernanceState,
@@ -48,7 +50,12 @@ type ScreenId =
   | 'AGENTE'
   | 'GOVERNANCA';
 
-export default function App() {
+interface AppProps {
+  userEmail: string;
+  onLogout: () => void;
+}
+
+export default function App({ userEmail, onLogout }: AppProps) {
   const [state, setState] = useState<GovernanceState>(() => createInitialGovernanceState());
   const [activeScreen, setActiveScreen] = useState<ScreenId>('RADAR');
   const [radarInitialDrilldown, setRadarInitialDrilldown] = useState<RadarDrilldownTab | undefined>(
@@ -843,6 +850,48 @@ export default function App() {
     );
   };
 
+  const goToRadar = () => {
+    if (window.location.hash.startsWith('#c-')) {
+      history.pushState('', document.title, window.location.pathname + window.location.search);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+    setActiveScreen('RADAR');
+  };
+
+  const navItems: {
+    id: ScreenId;
+    label: string;
+    icon: LucideIcon;
+    badge?: number;
+    badgeClass?: string;
+  }[] = [
+    { id: 'RADAR', label: 'Mesa de Revisão', icon: Compass, badge: 5, badgeClass: 'bg-[#E11D48]' },
+    {
+      id: 'REVISAO_LEITURA',
+      label: 'Conferência de Leitura',
+      icon: SlidersHorizontal,
+      badge: radarMetrics.pendingReadingReviewCount,
+      badgeClass: 'bg-[#4F46E5]',
+    },
+    {
+      id: 'MATRIZ',
+      label: 'Matriz Viva',
+      icon: Grid,
+      badge: radarMetrics.quebradoCount,
+      badgeClass: 'bg-[#E11D48]',
+    },
+    { id: 'AGENTE', label: 'Assistente & Timeline', icon: Sparkles },
+    { id: 'PLAYBOOK', label: 'Playbook & Leis', icon: BookOpen },
+    {
+      id: 'EXCECOES',
+      label: 'Cofre de Exceções',
+      icon: Mail,
+      badge: radarMetrics.excecaoCount,
+      badgeClass: 'bg-[#B45309]',
+    },
+    { id: 'GOVERNANCA', label: 'Qualidade & Auditoria', icon: Shield },
+  ];
+
   const currentEvaluatedCell = selectedCellCoord
     ? evaluateCell(state, selectedCellCoord.contractId, selectedCellCoord.clauseKey)
     : null;
@@ -854,13 +903,8 @@ export default function App() {
         <div className="flex items-center gap-4">
           <button
             type="button"
-            onClick={() => {
-              if (window.location.hash.startsWith('#c-')) {
-                history.pushState('', document.title, window.location.pathname + window.location.search);
-                window.dispatchEvent(new HashChangeEvent('hashchange'));
-              }
-              setActiveScreen('RADAR');
-            }}
+            onClick={goToRadar}
+            aria-label="Ir para a Mesa de Revisão"
             className="flex items-center gap-2.5 cursor-pointer group"
           >
             <span className="px-3.5 py-1 rounded-full bg-[#1E3A8A] border border-[#3B82F6]/50 text-lg font-editorial font-bold tracking-wider text-white shadow-xs group-hover:bg-[#1D4ED8] transition-colors">
@@ -900,7 +944,7 @@ export default function App() {
             <label htmlFor="persona-select" className="sr-only">
               Selecionar Perfil na Conta
             </label>
-            <div className="flex items-center bg-[#0F2942] text-white px-3.5 py-1.5 rounded-full border border-[#3B82F6]/40">
+            <div className="flex items-center bg-[#0F2942] text-white px-3.5 py-1.5 rounded-full border border-[#3B82F6]/40 focus-within:ring-2 focus-within:ring-[#93C5FD]">
               <User className="w-3.5 h-3.5 text-[#6EE7B7] mr-2 shrink-0" />
               <select
                 id="persona-select"
@@ -925,150 +969,56 @@ export default function App() {
               <ChevronDown className="w-3.5 h-3.5 text-white/70 -ml-4 pointer-events-none" />
             </div>
           </div>
+
+                    <button
+            type="button"
+            onClick={onLogout}
+            title={`Sair da conta ${userEmail}`}
+            className="px-3 py-1.5 rounded-full border border-white/25 text-xs font-semibold text-white flex items-center gap-1.5 hover:bg-white/10 hover:border-white/40 transition-colors cursor-pointer"
+          >
+            <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Sair</span>
+          </button>
         </div>
       </header>
 
       {/* Main Workspace Container: Fixed Left Sidebar (250px) + Content Area */}
       <div className="flex-1 flex">
-        <aside className="w-[250px] shrink-0 bg-white border-r border-[#E2E8F0] flex flex-col justify-between p-4">
+        <aside className="w-[264px] shrink-0 bg-white border-r border-[#E2E8F0] flex flex-col justify-between p-4">
           <div className="space-y-6">
-            <div>
-              <div className="px-3 mb-2.5 text-[11px] font-semibold text-[#64748B] tracking-wider uppercase">
-                PAINEL SPINAL
-              </div>
-              <nav aria-label="Navegação Principal" className="space-y-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (window.location.hash.startsWith('#c-')) {
-                      history.pushState('', document.title, window.location.pathname + window.location.search);
-                      window.dispatchEvent(new HashChangeEvent('hashchange'));
-                    }
-                    setActiveScreen('RADAR');
-                  }}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
-                    activeScreen === 'RADAR'
-                      ? 'bg-[#0A192F] text-white font-semibold shadow-xs'
-                      : 'text-[#1E293B] hover:bg-[#EFF6FF] hover:text-[#1E3A8A]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Compass className="w-4 h-4" />
-                    <span>Mesa de Revisão</span>
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#E11D48] text-white text-[10px] font-bold tabular-nums">
-                    5
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveScreen('REVISAO_LEITURA')}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
-                    activeScreen === 'REVISAO_LEITURA'
-                      ? 'bg-[#0A192F] text-white font-semibold shadow-xs'
-                      : 'text-[#1E293B] hover:bg-[#EFF6FF] hover:text-[#1E3A8A]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <SlidersHorizontal className="w-4 h-4" />
-                    <span>Conferência de Leitura</span>
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#4F46E5] text-white text-[10px] font-bold tabular-nums">
-                    {radarMetrics.pendingReadingReviewCount}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveScreen('MATRIZ')}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
-                    activeScreen === 'MATRIZ'
-                      ? 'bg-[#0A192F] text-white font-semibold shadow-xs'
-                      : 'text-[#1E293B] hover:bg-[#EFF6FF] hover:text-[#1E3A8A]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Grid className="w-4 h-4" />
-                    <span>Matriz Viva</span>
-                  </span>
-                  {radarMetrics.quebradoCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#E11D48] text-white text-[10px] font-bold tabular-nums">
-                      {radarMetrics.quebradoCount}
+            <nav aria-label="Navegação principal" className="space-y-1">
+              {navItems.map(({ id, label, icon: Icon, badge, badgeClass }) => {
+                const isActive = activeScreen === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => (id === 'RADAR' ? goToRadar() : setActiveScreen(id))}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`w-full px-3.5 py-2.5 rounded-lg text-[13px] flex items-center justify-between transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[#0A192F] text-white font-semibold'
+                        : 'text-[#1E293B] font-medium hover:bg-[#EFF6FF] hover:text-[#1E3A8A]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                      <span>{label}</span>
                     </span>
-                  )}
-                </button>
+                    {badge !== undefined && badge > 0 && (
+                      <span
+                        className={`min-w-5 px-1.5 py-0.5 rounded-full text-white text-[10px] font-bold text-center tabular-nums ${badgeClass}`}
+                      >
+                        {badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
 
-                <button
-                  type="button"
-                  onClick={() => setActiveScreen('AGENTE')}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
-                    activeScreen === 'AGENTE'
-                      ? 'bg-[#0A192F] text-white font-semibold shadow-xs'
-                      : 'text-[#1E293B] hover:bg-[#EFF6FF] hover:text-[#1E3A8A]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Sparkles className="w-4 h-4" />
-                    <span>Assistente &amp; Timeline</span>
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveScreen('PLAYBOOK')}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
-                    activeScreen === 'PLAYBOOK'
-                      ? 'bg-[#0A192F] text-white font-semibold shadow-xs'
-                      : 'text-[#1E293B] hover:bg-[#EFF6FF] hover:text-[#1E3A8A]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <BookOpen className="w-4 h-4" />
-                    <span>Playbook &amp; Leis</span>
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveScreen('EXCECOES')}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
-                    activeScreen === 'EXCECOES'
-                      ? 'bg-[#0A192F] text-white font-semibold shadow-xs'
-                      : 'text-[#1E293B] hover:bg-[#EFF6FF] hover:text-[#1E3A8A]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Mail className="w-4 h-4" />
-                    <span>Cofre de Exceções</span>
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#D97706] text-white text-[10px] font-bold tabular-nums">
-                    {radarMetrics.excecaoCount}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveScreen('GOVERNANCA')}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
-                    activeScreen === 'GOVERNANCA'
-                      ? 'bg-[#0A192F] text-white font-semibold shadow-xs'
-                      : 'text-[#1E293B] hover:bg-[#EFF6FF] hover:text-[#1E3A8A]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Shield className="w-4 h-4" />
-                    <span>Qualidade &amp; Auditoria</span>
-                  </span>
-                </button>
-              </nav>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] space-y-2">
-              <div className="inline-block px-2.5 py-0.5 rounded-full bg-[#1E3A8A] text-white text-[10px] font-semibold">
-                PERFIL ATIVO
-              </div>
-              <div className="text-xs font-editorial font-semibold text-[#0A192F]">
+            <div className="p-4 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] space-y-1.5">
+              <div className="text-sm font-editorial font-semibold text-[#0A192F]">
                 {activeProfile.name}
               </div>
               <div className="text-[11px] text-[#334155]">
@@ -1084,7 +1034,13 @@ export default function App() {
           </div>
 
           <div className="pt-4 border-t border-[#E2E8F0] px-2 space-y-2 text-[11px] text-[#475569]">
-            <div className="text-[#0A192F] font-semibold">RESUMO DE SEGURANÇA</div>
+            <div className="pb-2 mb-1 border-b border-[#E2E8F0]">
+              <div className="text-[#64748B]">Conectado como</div>
+              <div className="text-xs font-medium text-[#0A192F] truncate" title={userEmail}>
+                {userEmail}
+              </div>
+            </div>
+            <div className="text-xs text-[#0A192F] font-semibold">Resumo de segurança</div>
             <div className="flex items-center justify-between">
               <span>Modo de Revisão:</span>
               <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1E3A8A] font-semibold">

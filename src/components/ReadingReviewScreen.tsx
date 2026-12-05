@@ -16,8 +16,8 @@ import {
   ArrowRight,
   Lock,
   Check,
-  SlidersHorizontal,
   BookOpen,
+  PenLine,
 } from 'lucide-react';
 
 interface ReadingReviewScreenProps {
@@ -105,15 +105,11 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] text-[#4338CA] border border-[#C7D2FE] text-xs font-semibold">
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Segurança SPINAL • Nenhuma regra roda sobre leitura com dúvida</span>
-            </div>
-            <h1 className="font-editorial text-2xl md:text-3xl font-semibold text-[#0A192F] mt-2">
+            <h1 className="font-editorial text-2xl md:text-3xl font-semibold text-[#0A192F]">
               Conferência de Cláusulas — Validação Humana Simples
             </h1>
             <p className="text-xs text-[#475569] mt-1 max-w-3xl leading-relaxed">
-              Quando o texto de uma cláusula permite mais de uma interpretação nas 5 leituras automáticas, o SPINAL pausa o alerta jurídico e apresenta as opções lado a lado para você confirmar qual leitura vale.
+              Nenhuma regra roda sobre leitura com dúvida. Quando o texto de uma cláusula permite mais de uma interpretação nas 5 leituras automáticas, o SPINAL pausa o alerta jurídico e apresenta as opções lado a lado para você confirmar qual leitura vale.
             </p>
           </div>
 
@@ -141,10 +137,10 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
       {/* Immediate Post-Confirmation Feedback Banner */}
       {lastConfirmed && (
         <div
-          className={`rounded-2xl border border-l-4 p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-xs ${
+          className={`rounded-2xl border p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-xs ${
             lastConfirmed.status === 'VIGENTE'
-              ? 'bg-[#ECFDF5] border-[#6EE7B7] border-l-[#10B981] text-[#047857]'
-              : 'bg-[#FFF1F2] border-[#FDA4AF] border-l-[#E11D48] text-[#9F1239]'
+              ? 'bg-[#ECFDF5] border-[#6EE7B7] text-[#047857]'
+              : 'bg-[#FFF1F2] border-[#FDA4AF] text-[#9F1239]'
           }`}
         >
           <div className="space-y-1">
@@ -242,12 +238,10 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
               <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5 shadow-xs">
                 <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] pb-4">
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
-                      Texto Original do Contrato
-                    </div>
-                    <h2 className="font-editorial text-xl font-semibold text-[#0A192F] mt-0.5">
+                    <h2 className="font-editorial text-xl font-semibold text-[#0A192F]">
                       {activeCell.contractTitle}
                     </h2>
+                    <p className="text-xs text-[#475569] mt-0.5">Texto Original do Contrato</p>
                     <div className="text-xs text-[#475569] mt-1">
                       {activeCell.contractVersion} · Cliente: <strong>{activeCell.clientName}</strong> ·{' '}
                       {activeCell.clauseNumber}
@@ -289,7 +283,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
                       Playbook {activeCell.playbookPosition.code}
                     </span>
                   </div>
-                  <div className="p-4 rounded-xl bg-[#F8FAFC] border-l-4 border-[#1D4ED8] font-serif text-sm leading-relaxed text-[#0F172A]">
+                  <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] font-serif text-sm leading-relaxed text-[#0F172A]">
                     “{activeCell.beforeText}”
                   </div>
                 </div>
@@ -318,12 +312,10 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
               <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5 shadow-xs">
                 <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
-                      Comparativo das 5 Leituras da Cláusula
-                    </div>
-                    <h3 className="font-editorial text-lg font-semibold text-[#0A192F] mt-0.5">
+                    <h3 className="font-editorial text-lg font-semibold text-[#0A192F]">
                       Selecione a leitura correta ou ajuste o texto abaixo
                     </h3>
+                    <p className="text-xs text-[#475569] mt-0.5">Comparativo das 5 Leituras da Cláusula</p>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-[#EFF6FF] text-[#1E3A8A] text-xs font-semibold">
                     Clique em uma opção
@@ -395,7 +387,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold text-[#1E3A8A]">
-                        ✎ Escrever resumo da cláusula manualmente
+                        <PenLine className="w-3.5 h-3.5 inline -mt-0.5 mr-1" aria-hidden="true" />Escrever resumo da cláusula manualmente
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full bg-[#F1F5F9] text-[10px] font-semibold text-[#475569]">
                         Personalizado pelo Advogado
@@ -428,7 +420,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
                         className="accent-[#E11D48]"
                       />
                       <span className="font-semibold text-[#BE123C]">
-                        Sinalizar Alerta de Revisão na Central (há omissão ou divergência 🔴)
+                        Sinalizar Alerta de Revisão na Central (há omissão ou divergência)
                       </span>
                     </label>
                     <label className="flex items-center gap-2 text-xs cursor-pointer">
@@ -439,7 +431,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
                         className="accent-[#047857]"
                       />
                       <span className="font-semibold text-[#047857]">
-                        Marcar Cláusula como Em Dia / Vigente (sem pendências 🟢)
+                        Marcar Cláusula como Em Dia / Vigente (sem pendências)
                       </span>
                     </label>
                   </div>
@@ -497,12 +489,10 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
         <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4 shadow-xs">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#047857]">
-                Histórico de Cláusulas Conferidas pela Equipe
-              </div>
               <h3 className="font-editorial text-lg font-semibold text-[#0A192F]">
-                Leituras Confirmadas &amp; Situação Atual no Contrato
-              </h3>
+                      Leituras Confirmadas &amp; Situação Atual no Contrato
+                    </h3>
+                    <p className="text-xs text-[#475569] mt-0.5">Histórico de Cláusulas Conferidas pela Equipe</p>
             </div>
             <span className="px-3 py-1 rounded-full bg-[#ECFDF5] text-[#047857] text-xs font-semibold">
               {confirmedEvaluations.length} confirmada(s)

@@ -1,5 +1,33 @@
 import {createRoot} from 'react-dom/client';
+import {useState} from 'react';
 import App from './App.tsx';
+import {LoginScreen} from './components/LoginScreen';
+import {clearSession, readSession, writeSession} from './auth/session';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+function Root() {
+  const [userEmail, setUserEmail] = useState<string | null>(() => readSession());
+
+  if (!userEmail) {
+    return (
+      <LoginScreen
+        onAuthenticated={(email) => {
+          writeSession(email);
+          setUserEmail(email);
+        }}
+      />
+    );
+  }
+
+  return (
+    <App
+      userEmail={userEmail}
+      onLogout={() => {
+        clearSession();
+        setUserEmail(null);
+      }}
+    />
+  );
+}
+
+createRoot(document.getElementById('root')!).render(<Root />);

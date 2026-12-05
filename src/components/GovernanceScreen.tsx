@@ -78,13 +78,12 @@ export const GovernanceScreen: React.FC<GovernanceScreenProps> = ({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E8F0] pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-semibold text-[#1E3A8A]">
-            <Shield className="w-3.5 h-3.5" />
-            <span>QUALIDADE DA LEITURA AUTOMÁTICA · REVISÃO POR AMOSTRAGEM · PERFIS DE ACESSO</span>
-          </div>
-          <h1 className="mt-2 text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
+          <h1 className="text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
             Painel de Qualidade da IA, Segurança &amp; Auditoria
           </h1>
+          <p className="mt-1 text-sm text-[#475569]">
+            Qualidade da leitura automática, revisão por amostragem e perfis de acesso.
+          </p>
         </div>
         <div className="px-3.5 py-1.5 rounded-full bg-white border border-[#CBD5E1] text-xs text-[#475569]">
           Clique em qualquer perfil abaixo para alternar a visão em tempo real
@@ -95,13 +94,11 @@ export const GovernanceScreen: React.FC<GovernanceScreenProps> = ({
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#1E3A8A] uppercase">
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Termômetro de Confiança da Leitura Automática</span>
-            </div>
-            <h2 className="text-lg font-editorial font-semibold text-[#0A192F] mt-0.5">
-              Padrão de Segurança Ativo ({activeCalibration.n_leituras_avaliadas} cláusulas verificadas pela equipe)
+            <h2 className="flex items-center gap-2 text-lg font-editorial font-semibold text-[#0A192F]">
+              <SlidersHorizontal className="w-4 h-4 shrink-0 text-[#1E3A8A]" aria-hidden="true" />
+              <span>Padrão de Segurança Ativo ({activeCalibration.n_leituras_avaliadas} cláusulas verificadas pela equipe)</span>
             </h2>
+            <p className="text-xs text-[#475569] mt-0.5">Termômetro de Confiança da Leitura Automática</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -141,7 +138,7 @@ export const GovernanceScreen: React.FC<GovernanceScreenProps> = ({
 
         {/* Automatic Protection Banner when sample error exceeds threshold */}
         {activeCalibration.protecao_automatica_ativa && (
-          <div className="p-4 rounded-2xl bg-[#FFF1F2] border border-[#FDA4AF] border-l-4 border-l-[#E11D48] text-[#9F1239] flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-[#FFF1F2] border border-[#FDA4AF] text-[#9F1239] flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase">
                 <AlertTriangle className="w-4 h-4 text-[#E11D48]" />
@@ -335,13 +332,11 @@ export const GovernanceScreen: React.FC<GovernanceScreenProps> = ({
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#4F46E5] uppercase">
-              <EyeOff className="w-3.5 h-3.5" />
-              <span>Auditoria por Sorteio Semanal (5% das Cláusulas Automáticas)</span>
-            </div>
-            <h2 className="text-lg font-editorial font-semibold text-[#0A192F] mt-0.5">
-              Teste de Qualidade às Cegas — Garantia Contra Erros Ocultos da IA
+            <h2 className="flex items-center gap-2 text-lg font-editorial font-semibold text-[#0A192F]">
+              <EyeOff className="w-4 h-4 shrink-0 text-[#4F46E5]" aria-hidden="true" />
+              <span>Teste de Qualidade às Cegas — Garantia Contra Erros Ocultos da IA</span>
             </h2>
+            <p className="text-xs text-[#475569] mt-0.5">Auditoria por Sorteio Semanal (5% das Cláusulas Automáticas)</p>
             <p className="text-xs text-[#475569]">
               Para ter certeza de que a IA não errou, o advogado lê o trecho original sem ver a resposta do sistema e marca sua conclusão. Depois, o sistema compara as duas respostas.
             </p>
@@ -386,7 +381,7 @@ export const GovernanceScreen: React.FC<GovernanceScreenProps> = ({
                 </div>
 
                 {/* Original Document Excerpt */}
-                <div className="p-4 rounded-xl bg-[#F8FAFC] border-l-4 border-[#0A192F] font-serif text-xs text-[#1E293B] leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] font-serif text-xs text-[#1E293B] leading-relaxed">
                   <strong>Trecho Original do Contrato:</strong> “{aud.trecho_documento}”
                 </div>
 
@@ -480,13 +475,11 @@ export const GovernanceScreen: React.FC<GovernanceScreenProps> = ({
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#1E3A8A] uppercase">
-              <BarChart3 className="w-3.5 h-3.5" />
-              <span>Alinhamento com o Critério do Sócio Gestor</span>
-            </div>
-            <h2 className="text-lg font-editorial font-semibold text-[#0A192F] mt-0.5">
-              Tendência Estimada pelo Histórico vs. Decisões Reais do Sócio
+            <h2 className="flex items-center gap-2 text-lg font-editorial font-semibold text-[#0A192F]">
+              <BarChart3 className="w-4 h-4 shrink-0 text-[#1E3A8A]" aria-hidden="true" />
+              <span>Tendência Estimada pelo Histórico vs. Decisões Reais do Sócio</span>
             </h2>
+            <p className="text-xs text-[#475569] mt-0.5">Alinhamento com o Critério do Sócio Gestor</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs">
