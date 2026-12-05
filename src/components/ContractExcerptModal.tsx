@@ -260,7 +260,7 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
                     </div>
 
                     {/* Clause Text Body */}
-                    <div className="mt-3 text-xs text-[#1C1917] leading-relaxed font-serif">
+                    <div className="mt-3 text-xs text-[#0F172A] leading-relaxed font-serif">
                       {cell.status === 'RESTRITO' ? (
                         <div className="p-3 bg-[#F4F4F5] border border-dashed border-[#D4D4D8] font-mono text-[#52525B]">
                           🔒 Trecho confidencial da {contract.portfolioLabel} ocultado para o perfil {activeProfile.shortRole}.
@@ -270,7 +270,7 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
                           className={
                             cell.status === 'QUEBRADO'
                               ? 'p-3 bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] line-through'
-                              : 'p-3 bg-white border border-[#E6E2DA]'
+                              : 'p-3 bg-white border border-[#E2E8F0]'
                           }
                         >
                           {draft.currentDraftText}
@@ -320,27 +320,27 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
           </div>
 
           {/* Right 5 Cols: Synchronized Side Panel (Verifiable Source + Cross-Links + Profile Action) */}
-          <div className="lg:col-span-5 p-6 bg-[#FAF9F6] flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-5 p-6 bg-[#F8FAFC] flex flex-col justify-between space-y-6">
             <div className="space-y-5">
               <div>
-                <div className="text-[11px] font-mono text-[#7A1F2B] font-semibold">
+                <div className="text-[11px] font-mono text-[#1E3A8A] font-semibold">
                   PAINEL LATERAL SINCRONIZADO AO TRECHO
                 </div>
-                <h3 className="mt-0.5 text-lg font-editorial font-semibold text-[#111C2D]">
+                <h3 className="mt-0.5 text-lg font-editorial font-semibold text-[#0A192F]">
                   Fonte Verificável & Diagnóstico ({focusedDraft.clauseNumber})
                 </h3>
               </div>
 
               {/* Rule Evaluation Box */}
-              <div className="p-4 bg-white border border-[#E6E2DA] space-y-2">
+              <div className="p-4 bg-white border border-[#E2E8F0] space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="font-semibold text-[#111C2D]">{focusedCell.ruleId}</span>
-                  <span className="text-[#57534E]">{focusedCell.sourceTag}</span>
+                  <span className="font-semibold text-[#0A192F]">{focusedCell.ruleId}</span>
+                  <span className="text-[#64748B]">{focusedCell.sourceTag}</span>
                 </div>
-                <div className="p-2.5 bg-[#FAF9F6] border border-[#E6E2DA] font-mono text-xs text-[#1C1917]">
+                <div className="p-2.5 bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-xs text-[#0F172A]">
                   {focusedCell.ruleExpression}
                 </div>
-                <div className="text-xs font-mono font-semibold text-[#111C2D]">
+                <div className="text-xs font-mono font-semibold text-[#0A192F]">
                   {focusedCell.ruleResultText}
                 </div>
               </div>
@@ -348,15 +348,15 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
               {/* Verifiable Trigger Source Cards (Law + Playbook + Exception) */}
               <div className="space-y-3">
                 {/* Norm Card */}
-                <div className="p-4 bg-white border border-[#E6E2DA] space-y-2">
+                <div className="p-4 bg-white border border-[#E2E8F0] space-y-2">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="flex items-center gap-1.5 font-semibold text-[#7A1F2B]">
+                    <span className="flex items-center gap-1.5 font-semibold text-[#1E3A8A]">
                       <Scale className="w-3.5 h-3.5" />
                       <span>Norma Base: {focusedCell.linkedNorm.code}</span>
                     </span>
                     <span>Vigência: {focusedCell.linkedNorm.formattedDate}</span>
                   </div>
-                  <p className="text-xs text-[#1C1917] leading-relaxed">
+                  <p className="text-xs text-[#0F172A] leading-relaxed">
                     {focusedCell.linkedNorm.currentText}
                   </p>
                   <button
@@ -365,7 +365,7 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
                       onClose();
                       onNavigateToPlaybook(focusedCell.playbookPosition.id);
                     }}
-                    className="pt-1 text-xs font-mono text-[#7A1F2B] hover:underline flex items-center gap-1 cursor-pointer"
+                    className="pt-1 text-xs font-mono text-[#1E3A8A] hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <span>Abrir Norma e Playbook {focusedCell.playbookPosition.code}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -373,15 +373,15 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
                 </div>
 
                 {/* Playbook Position Card */}
-                <div className="p-4 bg-white border border-[#E6E2DA] space-y-2">
+                <div className="p-4 bg-white border border-[#E2E8F0] space-y-2">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="flex items-center gap-1.5 font-semibold text-[#111C2D]">
+                    <span className="flex items-center gap-1.5 font-semibold text-[#0A192F]">
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>Tese Oficial: Playbook {focusedCell.playbookPosition.code}</span>
                     </span>
                     <span>Rev: {focusedCell.playbookPosition.formattedReviewDate}</span>
                   </div>
-                  <p className="text-xs text-[#57534E] leading-relaxed">
+                  <p className="text-xs text-[#64748B] leading-relaxed">
                     {focusedCell.aiAnalysis}
                   </p>
                 </div>
@@ -400,7 +400,7 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
                       </span>
                       <span>{focusedCell.linkedException.capturedAt}</span>
                     </div>
-                    <blockquote className="p-2.5 bg-white border border-[#FDE68A] text-xs italic text-[#1C1917]">
+                    <blockquote className="p-2.5 bg-white border border-[#FDE68A] text-xs italic text-[#0F172A]">
                       "{focusedCell.linkedException.messageQuote}"
                     </blockquote>
                     <button
@@ -411,7 +411,7 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
                       }}
                       className="text-xs font-mono text-[#92400E] hover:underline flex items-center gap-1 cursor-pointer"
                     >
-                      <span>Inspecionar Ficha no Cofre de Exceções</span>
+                      <span>Ver ficha em Exceções aprovadas</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -420,8 +420,8 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
             </div>
 
             {/* Profile-Aware Action Footer */}
-            <div className="pt-4 border-t border-[#E6E2DA] space-y-2.5">
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#57534E]">
+            <div className="pt-4 border-t border-[#E2E8F0] space-y-2.5">
+              <div className="flex items-center justify-between text-[11px] font-mono text-[#64748B]">
                 <span>Perfil Logado: {activeProfile.name} ({activeProfile.shortRole})</span>
                 <span>Alçada: {activeProfile.canApprovePlaybook ? 'Sócio Aprovador' : 'Restrita'}</span>
               </div>
@@ -430,7 +430,7 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onApprovePlaybook(focusedCell.playbookPosition.id, focusedCell)}
-                  className="w-full py-3 px-4 bg-[#111C2D] hover:bg-[#1C2D47] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-3 px-4 bg-[#0A192F] hover:bg-[#1E3A8A] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Check className="w-4 h-4 text-[#A7F3D0]" />
                   <span>Confirmar Atualização da Cláusula & Revalidar Matriz</span>
@@ -439,7 +439,7 @@ export const ContractExcerptModal: React.FC<ContractExcerptModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onEscalateToPartner(focusedCell.playbookPosition.id, focusedCell)}
-                  className="w-full py-3 px-4 bg-[#7A1F2B] hover:bg-[#611821] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-3 px-4 bg-[#1E3A8A] hover:bg-[#0A192F] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Solicitar Aprovação ao Sócio (Dr. Henrique)</span>

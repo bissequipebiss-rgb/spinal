@@ -140,7 +140,7 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
       <div
         role="tablist"
         aria-label="Abas do Inspetor"
-        className="grid grid-cols-3 border-b border-[#E6E2DA] bg-white px-6"
+        className="grid grid-cols-3 border-b border-[#E2E8F0] bg-white px-6"
       >
         <button
           type="button"
@@ -149,8 +149,8 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
           onClick={() => setActiveTab('REGRA_FONTES')}
           className={`py-3.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'REGRA_FONTES'
-              ? 'border-[#7A1F2B] text-[#7A1F2B] font-semibold'
-              : 'border-transparent text-[#57534E] hover:text-[#111C2D]'
+              ? 'border-[#1E3A8A] text-[#1E3A8A] font-semibold'
+              : 'border-transparent text-[#64748B] hover:text-[#0A192F]'
           }`}
         >
           1. Regra & Fontes
@@ -162,8 +162,8 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
           onClick={() => setActiveTab('AGENTE_IA')}
           className={`py-3.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'AGENTE_IA'
-              ? 'border-[#7A1F2B] text-[#7A1F2B] font-semibold'
-              : 'border-transparent text-[#57534E] hover:text-[#111C2D]'
+              ? 'border-[#1E3A8A] text-[#1E3A8A] font-semibold'
+              : 'border-transparent text-[#64748B] hover:text-[#0A192F]'
           }`}
         >
           2. Agente IA & Ação
@@ -175,8 +175,8 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
           onClick={() => setActiveTab('GRAFO_IMPACTO')}
           className={`py-3.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'GRAFO_IMPACTO'
-              ? 'border-[#7A1F2B] text-[#7A1F2B] font-semibold'
-              : 'border-transparent text-[#57534E] hover:text-[#111C2D]'
+              ? 'border-[#1E3A8A] text-[#1E3A8A] font-semibold'
+              : 'border-transparent text-[#64748B] hover:text-[#0A192F]'
           }`}
         >
           3. Grafo de Impacto
@@ -188,18 +188,18 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
         {activeTab === 'REGRA_FONTES' && (
           <>
             {/* Deterministic Rule Proof Block */}
-            <div className="border border-[#E6E2DA] bg-[#FAF9F6] p-4 space-y-2.5">
+            <div className="border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-semibold text-[#111C2D]">
+                <span className="text-xs font-mono font-semibold text-[#0A192F]">
                   {cell.ruleId}
                 </span>
-                <span className="text-[11px] font-mono text-[#57534E]">
+                <span className="text-[11px] font-mono text-[#64748B]">
                   Avaliação Determinística • 100% Auditável
                 </span>
               </div>
-              <div className="p-3 bg-white border border-[#E6E2DA] font-mono text-xs text-[#1C1917] leading-relaxed">
+              <div className="p-3 bg-white border border-[#E2E8F0] font-mono text-xs text-[#0F172A] leading-relaxed">
                 <div>{cell.ruleExpression}</div>
-                <div className="mt-2 pt-2 border-t border-[#E6E2DA] font-semibold">
+                <div className="mt-2 pt-2 border-t border-[#E2E8F0] font-semibold">
                   Resultado: {cell.ruleResultText}
                 </div>
               </div>
@@ -208,17 +208,17 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
             {/* Side-by-side / Clickable Evidence Cards */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-editorial font-semibold text-[#111C2D]">
+                <h3 className="text-sm font-editorial font-semibold text-[#0A192F]">
                   Evidências Documentais Vinculadas
                 </h3>
-                <div className="flex items-center gap-1 bg-[#FAF9F6] p-1 border border-[#E6E2DA]">
+                <div className="flex items-center gap-1 bg-[#F8FAFC] p-1 border border-[#E2E8F0]">
                   <button
                     type="button"
                     onClick={() => setSelectedEvidence('PLAYBOOK')}
                     className={`px-2.5 py-1 text-xs font-mono transition-colors cursor-pointer ${
                       selectedEvidence === 'PLAYBOOK'
-                        ? 'bg-[#111C2D] text-white'
-                        : 'text-[#57534E] hover:text-[#111C2D]'
+                        ? 'bg-[#0A192F] text-white'
+                        : 'text-[#64748B] hover:text-[#0A192F]'
                     }`}
                   >
                     Playbook {cell.playbookPosition.code}
@@ -228,8 +228,8 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
                     onClick={() => setSelectedEvidence('NORMA')}
                     className={`px-2.5 py-1 text-xs font-mono transition-colors cursor-pointer ${
                       selectedEvidence === 'NORMA'
-                        ? 'bg-[#111C2D] text-white'
-                        : 'text-[#57534E] hover:text-[#111C2D]'
+                        ? 'bg-[#0A192F] text-white'
+                        : 'text-[#64748B] hover:text-[#0A192F]'
                     }`}
                   >
                     {cell.linkedNorm.code}
@@ -240,8 +240,8 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
                       onClick={() => setSelectedEvidence('EXCECAO')}
                       className={`px-2.5 py-1 text-xs font-mono transition-colors cursor-pointer ${
                         selectedEvidence === 'EXCECAO'
-                          ? 'bg-[#111C2D] text-white'
-                          : 'text-[#57534E] hover:text-[#111C2D]'
+                          ? 'bg-[#0A192F] text-white'
+                          : 'text-[#64748B] hover:text-[#0A192F]'
                       }`}
                     >
                       {cell.linkedException.code}
@@ -257,21 +257,21 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
                   onClick={() => setSelectedEvidence('PLAYBOOK')}
                   className={`p-4 border transition-colors cursor-pointer ${
                     selectedEvidence === 'PLAYBOOK'
-                      ? 'border-[#111C2D] bg-white'
-                      : 'border-[#E6E2DA] bg-[#FAF9F6]/60'
+                      ? 'border-[#0A192F] bg-white'
+                      : 'border-[#E2E8F0] bg-[#F8FAFC]/60'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs font-mono text-[#57534E]">
-                    <span className="flex items-center gap-1.5 font-semibold text-[#111C2D]">
+                  <div className="flex items-center justify-between text-xs font-mono text-[#64748B]">
+                    <span className="flex items-center gap-1.5 font-semibold text-[#0A192F]">
                       <FileText className="w-3.5 h-3.5" />
                       {cell.playbookPosition.code} ({cell.playbookPosition.versionLabel})
                     </span>
                     <span>Rev: {cell.playbookPosition.formattedReviewDate}</span>
                   </div>
-                  <p className="mt-2.5 text-xs text-[#1C1917] leading-relaxed">
+                  <p className="mt-2.5 text-xs text-[#0F172A] leading-relaxed">
                     {cell.playbookPosition.standardText}
                   </p>
-                  <div className="mt-3 pt-2 border-t border-[#E6E2DA] text-[11px] font-mono text-[#57534E]">
+                  <div className="mt-3 pt-2 border-t border-[#E2E8F0] text-[11px] font-mono text-[#64748B]">
                     Dono da tese: {cell.playbookPosition.owner}
                   </div>
                 </div>
@@ -281,23 +281,23 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
                   onClick={() => setSelectedEvidence('NORMA')}
                   className={`p-4 border transition-colors cursor-pointer ${
                     selectedEvidence === 'NORMA'
-                      ? 'border-[#111C2D] bg-white'
-                      : 'border-[#E6E2DA] bg-[#FAF9F6]/60'
+                      ? 'border-[#0A192F] bg-white'
+                      : 'border-[#E2E8F0] bg-[#F8FAFC]/60'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs font-mono text-[#57534E]">
-                    <span className="flex items-center gap-1.5 font-semibold text-[#7A1F2B]">
+                  <div className="flex items-center justify-between text-xs font-mono text-[#64748B]">
+                    <span className="flex items-center gap-1.5 font-semibold text-[#1E3A8A]">
                       <Scale className="w-3.5 h-3.5" />
                       {cell.linkedNorm.code}
                     </span>
                     <span>Vigência: {cell.linkedNorm.formattedDate}</span>
                   </div>
-                  <p className="mt-2.5 text-xs text-[#1C1917] leading-relaxed">
+                  <p className="mt-2.5 text-xs text-[#0F172A] leading-relaxed">
                     {state.lei14905Active || cell.linkedNorm.id !== 'NORM_406'
                       ? cell.linkedNorm.currentText
                       : cell.linkedNorm.previousText}
                   </p>
-                  <div className="mt-3 pt-2 border-t border-[#E6E2DA] text-[11px] font-mono text-[#57534E]">
+                  <div className="mt-3 pt-2 border-t border-[#E2E8F0] text-[11px] font-mono text-[#64748B]">
                     Fonte: {cell.linkedNorm.title}
                   </div>
                 </div>
@@ -317,7 +317,7 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
                     </span>
                     <span>Validade: {cell.linkedException.formattedValidUntil}</span>
                   </div>
-                  <blockquote className="p-2.5 bg-white border border-[#FDE68A] text-xs italic text-[#1C1917]">
+                  <blockquote className="p-2.5 bg-white border border-[#FDE68A] text-xs italic text-[#0F172A]">
                     "{cell.linkedException.messageQuote}"
                   </blockquote>
                   <div className="flex items-center justify-between text-[11px] font-mono text-[#92400E]">
@@ -333,17 +333,17 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
         {activeTab === 'AGENTE_IA' && (
           <>
             {/* Expander: Ver Contexto Enviado à IA */}
-            <div className="border border-[#E6E2DA] bg-[#FAF9F6]">
+            <div className="border border-[#E2E8F0] bg-[#F8FAFC]">
               <button
                 type="button"
                 onClick={() => setShowContextJson(!showContextJson)}
                 aria-expanded={showContextJson}
-                className="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-mono text-[#111C2D] hover:bg-[#E6E2DA]/30 transition-colors cursor-pointer"
+                className="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-mono text-[#0A192F] hover:bg-[#E2E8F0]/30 transition-colors cursor-pointer"
               >
                 <span className="font-semibold">
                   Ver Contexto Enviado à IA (Filtro Pré-IA: {activeProfile.shortRole})
                 </span>
-                <span className="flex items-center gap-1.5 text-[#7A1F2B]">
+                <span className="flex items-center gap-1.5 text-[#1E3A8A]">
                   <span>{showContextJson ? 'Ocultar JSON' : 'Inspecionar JSON'}</span>
                   {showContextJson ? (
                     <ChevronUp className="w-4 h-4" />
@@ -353,7 +353,7 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
                 </span>
               </button>
               {showContextJson && (
-                <div className="p-4 border-t border-[#E6E2DA] bg-[#111C2D] text-[#FAF9F6] max-h-48 overflow-y-auto overflow-x-auto">
+                <div className="p-4 border-t border-[#E2E8F0] bg-[#0A192F] text-[#F8FAFC] max-h-48 overflow-y-auto overflow-x-auto">
                   <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-[#A7F3D0]">
                     <span>✓ Zero Alucinação • Escopo RBAC Aplicado Antes do Prompt</span>
                     <span>Perfil: {activeProfile.id}</span>
@@ -366,28 +366,28 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
             </div>
 
             {/* Parecer da IA */}
-            <div className="border border-[#E6E2DA] bg-white p-4 space-y-3">
+            <div className="border border-[#E2E8F0] bg-white p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-editorial font-semibold text-[#111C2D]">
+                <h3 className="text-sm font-editorial font-semibold text-[#0A192F]">
                   Parecer Fundamentado do Agente
                 </h3>
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {cell.aiCitations.map((cit) => (
                     <span
                       key={cit}
-                      className="px-2 py-0.5 bg-[#FAF9F6] border border-[#E6E2DA] text-[11px] font-mono text-[#7A1F2B]"
+                      className="px-2 py-0.5 bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-mono text-[#1E3A8A]"
                     >
                       [{cit}]
                     </span>
                   ))}
                 </div>
               </div>
-              <p className="text-xs text-[#1C1917] leading-relaxed">{cell.aiAnalysis}</p>
+              <p className="text-xs text-[#0F172A] leading-relaxed">{cell.aiAnalysis}</p>
             </div>
 
             {/* Visual Diff Block (Antes vs. Depois) */}
             <div className="space-y-2.5">
-              <h3 className="text-sm font-editorial font-semibold text-[#111C2D]">
+              <h3 className="text-sm font-editorial font-semibold text-[#0A192F]">
                 Proposta de Redação Contratual (Diff Auditável)
               </h3>
               <div className="border border-[#FECACA] bg-[#FEF2F2] p-3.5 space-y-1">
@@ -412,66 +412,66 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
 
         {activeTab === 'GRAFO_IMPACTO' && (
           <div className="space-y-5">
-            <div className="border border-[#E6E2DA] bg-[#FAF9F6] p-4">
-              <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#111C2D]">
-                <GitBranch className="w-4 h-4 text-[#7A1F2B]" />
+            <div className="border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+              <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#0A192F]">
+                <GitBranch className="w-4 h-4 text-[#1E3A8A]" />
                 <span>Cadeia de Dependência Temporal</span>
               </div>
-              <p className="mt-1 text-xs text-[#57534E]">
+              <p className="mt-1 text-xs text-[#64748B]">
                 Mapeamento determinístico entre a fonte normativa primária, a tese do Playbook, as exceções no cofre e as minutas ativas.
               </p>
             </div>
 
             {/* Visual Connected Node Chain */}
-            <div className="border border-[#E6E2DA] bg-white p-5 space-y-4">
+            <div className="border border-[#E2E8F0] bg-white p-5 space-y-4">
               {/* Node 1: Norma */}
-              <div className="p-3.5 border border-[#7A1F2B]/40 bg-[#FAF9F6] flex items-center justify-between">
+              <div className="p-3.5 border border-[#1E3A8A]/40 bg-[#F8FAFC] flex items-center justify-between">
                 <div>
-                  <div className="text-[11px] font-mono text-[#7A1F2B] font-semibold">
+                  <div className="text-[11px] font-mono text-[#1E3A8A] font-semibold">
                     NÓ PRIMÁRIO • FONTE NORMATIVA
                   </div>
-                  <div className="text-sm font-editorial font-semibold text-[#111C2D]">
+                  <div className="text-sm font-editorial font-semibold text-[#0A192F]">
                     [{cell.dependencyNodes.normNode}] — {cell.linkedNorm.title}
                   </div>
                 </div>
-                <span className="text-xs font-mono text-[#57534E]">
+                <span className="text-xs font-mono text-[#64748B]">
                   Vigência: {cell.linkedNorm.formattedDate}
                 </span>
               </div>
 
               <div className="flex justify-center">
-                <div className="h-5 w-px bg-[#111C2D]" />
+                <div className="h-5 w-px bg-[#0A192F]" />
               </div>
 
               {/* Node 2: Playbook */}
-              <div className="p-3.5 border border-[#111C2D] bg-white flex items-center justify-between">
+              <div className="p-3.5 border border-[#0A192F] bg-white flex items-center justify-between">
                 <div>
-                  <div className="text-[11px] font-mono text-[#57534E]">
+                  <div className="text-[11px] font-mono text-[#64748B]">
                     NÓ INTERMEDIÁRIO • TESE DO ESCRITÓRIO
                   </div>
-                  <div className="text-sm font-editorial font-semibold text-[#111C2D]">
+                  <div className="text-sm font-editorial font-semibold text-[#0A192F]">
                     [{cell.dependencyNodes.playbookNode}]
                   </div>
                 </div>
-                <span className="text-xs font-mono text-[#57534E]">
+                <span className="text-xs font-mono text-[#64748B]">
                   Revisão: {cell.playbookPosition.formattedReviewDate}
                 </span>
               </div>
 
               <div className="flex justify-center">
-                <div className="h-5 w-px bg-[#111C2D]" />
+                <div className="h-5 w-px bg-[#0A192F]" />
               </div>
 
               {/* Node 3: Downstream Dependents */}
               <div className="space-y-2">
-                <div className="text-[11px] font-mono text-[#57534E] uppercase">
+                <div className="text-[11px] font-mono text-[#64748B] uppercase">
                   Impacto Rastreado nas Pontas (Contratos & Exceções):
                 </div>
                 <div className="grid grid-cols-1 gap-2">
                   {cell.dependencyNodes.exceptionNode && (
                     <div className="p-3 border border-[#FDE68A] bg-[#FFFBEB] flex items-center justify-between text-xs font-mono text-[#92400E]">
                       <span>Exceção Vinculada: [{cell.dependencyNodes.exceptionNode}]</span>
-                      <span>Cofre de Exceções</span>
+                      <span>Exceções aprovadas</span>
                     </div>
                   )}
                   {cell.dependencyNodes.affectedContracts.map((contractName) => (
@@ -491,8 +491,8 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
       </div>
 
       {/* Dynamic Action Footer by Profile */}
-      <div className="p-5 border-t border-[#E6E2DA] bg-[#FAF9F6] space-y-2.5">
-        <div className="flex items-center justify-between text-[11px] font-mono text-[#57534E]">
+      <div className="p-5 border-t border-[#E2E8F0] bg-[#F8FAFC] space-y-2.5">
+        <div className="flex items-center justify-between text-[11px] font-mono text-[#64748B]">
           <span>Perfil Ativo: {activeProfile.name} ({activeProfile.shortRole})</span>
           <span>Alçada: {activeProfile.canApprovePlaybook ? 'Aprovador Global' : 'Restrita'}</span>
         </div>
@@ -502,7 +502,7 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
             <button
               type="button"
               onClick={() => onApprovePlaybook(cell.playbookPosition.id, cell)}
-              className="w-full py-3 px-4 bg-[#111C2D] hover:bg-[#1C2D47] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-3 px-4 bg-[#0A192F] hover:bg-[#1E3A8A] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Check className="w-4 h-4 text-[#A7F3D0]" />
               <span>Confirmar Atualização & Revalidar Matriz</span>
@@ -511,7 +511,7 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => onResetPlaybookDate('P01')}
-                className="w-full py-2 px-3 bg-white border border-[#E6E2DA] hover:bg-[#FAF9F6] text-[#57534E] text-xs font-mono flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="w-full py-2 px-3 bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] text-[#64748B] text-xs font-mono flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Restaurar Revisão para 01/03/2024 (Repetir Demo)</span>
@@ -519,8 +519,8 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
             )}
           </div>
         ) : state.activeRole === 'COMERCIAL' ? (
-          <div className="p-3 bg-white border border-[#E6E2DA] text-xs text-[#57534E] flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-[#7A1F2B] shrink-0" />
+          <div className="p-3 bg-white border border-[#E2E8F0] text-xs text-[#64748B] flex items-center gap-2">
+            <ShieldAlert className="w-4 h-4 text-[#1E3A8A] shrink-0" />
             <span>
               Perfil Comercial visualiza apenas o semáforo executivo. Aprovação de teses é privativa do Sócio Gestor.
             </span>
@@ -530,13 +530,13 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
             <button
               type="button"
               onClick={() => onEscalateToPartner(cell.playbookPosition.id, cell)}
-              className="w-full py-3 px-4 bg-[#7A1F2B] hover:bg-[#611821] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-3 px-4 bg-[#1E3A8A] hover:bg-[#0A192F] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Lock className="w-3.5 h-3.5" />
               <span>Solicitar Aprovação ao Sócio (Dr. Henrique)</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
-            <p className="text-[11px] font-mono text-[#57534E] text-center">
+            <p className="text-[11px] font-mono text-[#64748B] text-center">
               Alçada insuficiente para alterar o Playbook {cell.playbookPosition.code}. A solicitação será registrada na Trilha de Auditoria.
             </p>
           </div>

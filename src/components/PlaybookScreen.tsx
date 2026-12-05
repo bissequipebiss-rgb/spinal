@@ -18,17 +18,14 @@ export const PlaybookScreen: React.FC<PlaybookScreenProps> = ({
       {/* Header + Legislative Event Simulator Control */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-[#E2E8F0] pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-semibold text-[#1E3A8A]">
-            <CalendarClock className="w-3.5 h-3.5" />
-            <span>BASE DE PADRÕES JURÍDICOS COM DATA DE VALIDADE E PRAZO DE REVISÃO</span>
-          </div>
-          <h1 className="mt-2 text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
-            Playbook Vivo &amp; Leis Monitoradas
+          <h1 className="text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
+            Teses e legislação
           </h1>
+          <p className="mt-1 text-sm text-[#64748B]">Padrões do escritório com data de validade e prazo de revisão.</p>
         </div>
 
         {/* Simulador de Evento Legislativo (Estado A vs Estado B) */}
-        <div className="p-3 bg-white rounded-2xl border border-[#CBD5E1] shadow-sm flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="p-3 bg-white rounded-2xl border border-[#E2E8F0] shadow-sm flex flex-col sm:flex-row sm:items-center gap-3">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#0A192F] pl-1">
             <Zap className="w-4 h-4 text-[#E11D48]" />
             <span>Simulador de Nova Lei:</span>
@@ -107,7 +104,7 @@ export const PlaybookScreen: React.FC<PlaybookScreenProps> = ({
                   </div>
 
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-xs ${
+                    className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 ${
                       isOutdated
                         ? 'bg-[#E11D48] text-white'
                         : 'bg-[#ECFDF5] text-[#047857] border border-[#6EE7B7]'

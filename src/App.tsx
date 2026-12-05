@@ -1,20 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Compass,
-  Grid,
+  Inbox,
+  FileCheck2,
+  LayoutGrid,
+  MessagesSquare,
   BookOpen,
-  Mail,
-  Shield,
+  BadgeCheck,
+  ShieldCheck,
   Zap,
-  User,
   ChevronDown,
   CheckCircle2,
   AlertCircle,
-  Sparkles,
-  SlidersHorizontal,
   LogOut,
+  Menu,
+  X,
   type LucideIcon,
 } from 'lucide-react';
+import { SpinalLogo } from './components/brand/SpinalLogo';
 import {
   createInitialGovernanceState,
   GovernanceState,
@@ -58,6 +60,7 @@ interface AppProps {
 export default function App({ userEmail, onLogout }: AppProps) {
   const [state, setState] = useState<GovernanceState>(() => createInitialGovernanceState());
   const [activeScreen, setActiveScreen] = useState<ScreenId>('RADAR');
+  const [navOpen, setNavOpen] = useState(false);
   const [radarInitialDrilldown, setRadarInitialDrilldown] = useState<RadarDrilldownTab | undefined>(
     undefined
   );
@@ -825,6 +828,25 @@ export default function App({ userEmail, onLogout }: AppProps) {
     });
   };
 
+  const handleRecordSuggestionDecision = (summary: string, severity: 'INFO' | 'SUCCESS' | 'WARNING') => {
+    setState((prev) => ({
+      ...prev,
+      auditLogs: [
+        {
+          id: `LOG_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          timestamp: formatNowTime(),
+          actor: `${activeProfile.name} (${activeProfile.shortRole})`,
+          actorRole: state.activeRole,
+          eventType: 'DECISAO_SUGESTAO',
+          summary,
+          ruleReference: 'REVISÃO DE CLÁUSULA',
+          severity,
+        },
+        ...prev.auditLogs,
+      ],
+    }));
+  };
+
   const handleRequestCommercialException = (contractTitle: string) => {
     setState((prev) => ({
       ...prev,
@@ -858,38 +880,30 @@ export default function App({ userEmail, onLogout }: AppProps) {
     setActiveScreen('RADAR');
   };
 
-  const navItems: {
-    id: ScreenId;
-    label: string;
-    icon: LucideIcon;
-    badge?: number;
-    badgeClass?: string;
+  const navGroups: {
+    title: string;
+    items: { id: ScreenId; label: string; icon: LucideIcon; badge?: number; urgent?: boolean }[];
   }[] = [
-    { id: 'RADAR', label: 'Mesa de Revisão', icon: Compass, badge: 5, badgeClass: 'bg-[#E11D48]' },
     {
-      id: 'REVISAO_LEITURA',
-      label: 'Conferência de Leitura',
-      icon: SlidersHorizontal,
-      badge: radarMetrics.pendingReadingReviewCount,
-      badgeClass: 'bg-[#4F46E5]',
+      title: 'Dia a dia',
+      items: [
+        { id: 'RADAR', label: 'Pendências do dia', icon: Inbox, badge: 5, urgent: true },
+        { id: 'REVISAO_LEITURA', label: 'Leituras a confirmar', icon: FileCheck2, badge: radarMetrics.pendingReadingReviewCount },
+        { id: 'MATRIZ', label: 'Situação dos contratos', icon: LayoutGrid, badge: radarMetrics.quebradoCount, urgent: true },
+        { id: 'AGENTE', label: 'Assistente jurídico', icon: MessagesSquare },
+      ],
     },
     {
-      id: 'MATRIZ',
-      label: 'Matriz Viva',
-      icon: Grid,
-      badge: radarMetrics.quebradoCount,
-      badgeClass: 'bg-[#E11D48]',
+      title: 'Base do escritório',
+      items: [
+        { id: 'PLAYBOOK', label: 'Teses e legislação', icon: BookOpen },
+        { id: 'EXCECOES', label: 'Exceções aprovadas', icon: BadgeCheck, badge: radarMetrics.excecaoCount },
+      ],
     },
-    { id: 'AGENTE', label: 'Assistente & Timeline', icon: Sparkles },
-    { id: 'PLAYBOOK', label: 'Playbook & Leis', icon: BookOpen },
     {
-      id: 'EXCECOES',
-      label: 'Cofre de Exceções',
-      icon: Mail,
-      badge: radarMetrics.excecaoCount,
-      badgeClass: 'bg-[#B45309]',
+      title: 'Controle',
+      items: [{ id: 'GOVERNANCA', label: 'Auditoria e qualidade', icon: ShieldCheck }],
     },
-    { id: 'GOVERNANCA', label: 'Qualidade & Auditoria', icon: Shield },
   ];
 
   const currentEvaluatedCell = selectedCellCoord
@@ -898,182 +912,174 @@ export default function App({ userEmail, onLogout }: AppProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F7FB] text-[#0F172A]">
-      {/* Topbar de Governança SPINAL */}
-      <header className="sticky top-0 z-30 h-16 bg-[#0A192F] text-white border-b border-[#1E3A8A]/40 px-6 flex items-center justify-between gap-4 shadow-sm">
-        <div className="flex items-center gap-4">
+      <header className="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur border-b border-[#E2E8F0] px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
-            onClick={goToRadar}
-            aria-label="Ir para a Mesa de Revisão"
-            className="flex items-center gap-2.5 cursor-pointer group"
+            onClick={() => setNavOpen((open) => !open)}
+            aria-expanded={navOpen}
+            aria-controls="app-sidebar"
+            aria-label={navOpen ? 'Fechar menu' : 'Abrir menu'}
+            className="lg:hidden inline-flex w-9 h-9 items-center justify-center rounded-full border border-[#E2E8F0] text-[#0A192F] hover:border-[#CBD5E1] cursor-pointer"
           >
-            <span className="px-3.5 py-1 rounded-full bg-[#1E3A8A] border border-[#3B82F6]/50 text-lg font-editorial font-bold tracking-wider text-white shadow-xs group-hover:bg-[#1D4ED8] transition-colors">
-              SPINAL
-            </span>
+            {navOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
           </button>
-          <span className="hidden sm:inline-block h-5 w-px bg-white/20" aria-hidden="true" />
-          <div className="hidden sm:block">
-            <div className="text-xs font-semibold text-white">
-              Lins &amp; Moraes Advogados · 05/12/2026
-            </div>
-            <div className="text-[11px] text-[#93C5FD]">
-              Mesa de Revisão de Contratos, Prazos &amp; Governança Jurídica
-            </div>
+          <button type="button" onClick={goToRadar} aria-label="Ir para Pendências do dia" className="cursor-pointer">
+            <SpinalLogo size="sm" />
+          </button>
+          <span className="hidden md:inline-block h-5 w-px bg-[#E2E8F0]" aria-hidden="true" />
+          <div className="hidden md:block min-w-0 text-xs leading-tight">
+            <div className="font-medium text-[#0A192F] truncate">Lins &amp; Moraes Advogados</div>
+            <div className="text-[#64748B]">05/12/2026</div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => handleToggleLei14905(!state.lei14905Active)}
-            className={`px-4 py-1.5 rounded-full border text-xs font-semibold flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+            aria-pressed={state.lei14905Active}
+            className={`hidden sm:inline-flex h-9 px-3.5 rounded-full border text-xs font-medium items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
               state.lei14905Active
-                ? 'bg-[#E11D48] text-white border-[#FDA4AF] hover:bg-[#BE123C] shadow-xs'
-                : 'bg-[#0F2942] text-[#E2E8F0] border-[#334155] hover:border-[#93C5FD]'
+                ? 'bg-[#FFF1F2] text-[#BE123C] border-[#FDA4AF] hover:border-[#E11D48]'
+                : 'bg-white text-[#334155] border-[#E2E8F0] hover:border-[#CBD5E1]'
             }`}
           >
-            <Zap className="w-3.5 h-3.5 text-[#FDE047]" />
-            <span>
-              {state.lei14905Active
-                ? 'Nova Lei 14.905/24: Ativa (Alternar)'
-                : 'Simular Nova Lei (Lei 14.905/24)'}
-            </span>
+            <Zap className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{state.lei14905Active ? 'Lei 14.905/24 em vigor' : 'Simular Lei 14.905/24'}</span>
           </button>
 
-          <div className="relative flex items-center">
-            <label htmlFor="persona-select" className="sr-only">
-              Selecionar Perfil na Conta
-            </label>
-            <div className="flex items-center bg-[#0F2942] text-white px-3.5 py-1.5 rounded-full border border-[#3B82F6]/40 focus-within:ring-2 focus-within:ring-[#93C5FD]">
-              <User className="w-3.5 h-3.5 text-[#6EE7B7] mr-2 shrink-0" />
-              <select
-                id="persona-select"
-                aria-label="Selecionar Perfil na Conta"
-                value={state.activeRole}
-                onChange={(e) => handleSelectRole(e.target.value as RoleId)}
-                className="bg-[#0F2942] text-white text-xs font-medium pr-5 focus:outline-none cursor-pointer"
-              >
-                <option value="SOCIO_APROVADOR">
-                  Dr. Henrique Nogueira — Sócio Gestor (Aprovador Global)
-                </option>
-                <option value="ADVOGADO_SENIOR">
-                  Dra. Marina Costa — Advogada Sênior (Carteira Alpha/Gama)
-                </option>
-                <option value="ADVOGADO_JUNIOR">
-                  João Tanaka — Associado (Conferência MSA Alpha)
-                </option>
-                <option value="COMERCIAL">
-                  Camila Rocha — Comercial / Solicitante
-                </option>
-              </select>
-              <ChevronDown className="w-3.5 h-3.5 text-white/70 -ml-4 pointer-events-none" />
-            </div>
+          <label htmlFor="persona-select" className="sr-only">
+            Perfil em uso
+          </label>
+          <div className="relative flex items-center h-9 rounded-full border border-[#E2E8F0] bg-white pl-3 pr-2 focus-within:ring-2 focus-within:ring-[#2563EB]/30 hover:border-[#CBD5E1]">
+            <span className="w-2 h-2 rounded-full bg-[#10B981] mr-2 shrink-0" aria-hidden="true" />
+            <select
+              id="persona-select"
+              value={state.activeRole}
+              onChange={(e) => handleSelectRole(e.target.value as RoleId)}
+              className="appearance-none bg-transparent text-xs font-medium text-[#0A192F] pr-5 max-w-[150px] sm:max-w-[230px] truncate focus:outline-none cursor-pointer"
+            >
+              <option value="SOCIO_APROVADOR">Dr. Henrique Nogueira · Sócio gestor</option>
+              <option value="ADVOGADO_SENIOR">Dra. Marina Costa · Advogada sênior</option>
+              <option value="ADVOGADO_JUNIOR">João Tanaka · Associado</option>
+              <option value="COMERCIAL">Camila Rocha · Comercial</option>
+            </select>
+            <ChevronDown className="w-3.5 h-3.5 text-[#64748B] -ml-4 pointer-events-none" aria-hidden="true" />
           </div>
 
-                    <button
+          <button
             type="button"
             onClick={onLogout}
             title={`Sair da conta ${userEmail}`}
-            className="px-3 py-1.5 rounded-full border border-white/25 text-xs font-semibold text-white flex items-center gap-1.5 hover:bg-white/10 hover:border-white/40 transition-colors cursor-pointer"
+            className="h-9 px-3 rounded-full text-xs font-medium text-[#334155] flex items-center gap-1.5 hover:bg-[#F1F5F9] hover:text-[#0A192F] transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Sair</span>
+            <span className="hidden sm:inline">Sair</span>
           </button>
         </div>
       </header>
 
-      {/* Main Workspace Container: Fixed Left Sidebar (250px) + Content Area */}
       <div className="flex-1 flex">
-        <aside className="w-[264px] shrink-0 bg-white border-r border-[#E2E8F0] flex flex-col justify-between p-4">
-          <div className="space-y-6">
-            <nav aria-label="Navegação principal" className="space-y-1">
-              {navItems.map(({ id, label, icon: Icon, badge, badgeClass }) => {
-                const isActive = activeScreen === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => (id === 'RADAR' ? goToRadar() : setActiveScreen(id))}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`w-full px-3.5 py-2.5 rounded-lg text-[13px] flex items-center justify-between transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[#0A192F] text-white font-semibold'
-                        : 'text-[#1E293B] font-medium hover:bg-[#EFF6FF] hover:text-[#1E3A8A]'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Icon className="w-4 h-4" aria-hidden="true" />
-                      <span>{label}</span>
-                    </span>
-                    {badge !== undefined && badge > 0 && (
-                      <span
-                        className={`min-w-5 px-1.5 py-0.5 rounded-full text-white text-[10px] font-bold text-center tabular-nums ${badgeClass}`}
-                      >
-                        {badge}
+        {navOpen && (
+          <button
+            type="button"
+            aria-label="Fechar menu"
+            onClick={() => setNavOpen(false)}
+            className="lg:hidden fixed inset-0 top-16 z-20 bg-[#0A192F]/20"
+          />
+        )}
+        <aside
+          id="app-sidebar"
+          className={`${
+            navOpen ? 'flex' : 'hidden'
+          } lg:flex fixed lg:sticky top-16 bottom-0 lg:h-[calc(100vh-4rem)] z-20 w-[248px] shrink-0 bg-white border-r border-[#E2E8F0] flex-col justify-between overflow-y-auto px-3 py-5`}
+        >
+          <nav aria-label="Navegação principal" className="space-y-6">
+            {navGroups.map((group) => (
+              <div key={group.title} className="space-y-1">
+                <div className="px-3 pb-1 text-[11px] font-medium text-[#94A3B8]">{group.title}</div>
+                {group.items.map(({ id, label, icon: Icon, badge, urgent }) => {
+                  const isActive = activeScreen === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => {
+                        setNavOpen(false);
+                        if (id === 'RADAR') goToRadar();
+                        else setActiveScreen(id);
+                      }}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`w-full h-10 px-3 rounded-xl text-[13px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-[#0A192F] text-white font-medium'
+                          : 'text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0A192F]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#93C5FD]' : 'text-[#64748B]'}`} aria-hidden="true" />
+                        <span className="truncate">{label}</span>
                       </span>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
+                      {badge !== undefined && badge > 0 && (
+                        <span
+                          className={`min-w-5 h-5 px-1.5 inline-flex items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${
+                            isActive
+                              ? 'bg-white/15 text-white'
+                              : urgent
+                              ? 'bg-[#FFF1F2] text-[#BE123C]'
+                              : 'bg-[#F1F5F9] text-[#475569]'
+                          }`}
+                        >
+                          {badge}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </nav>
 
-            <div className="p-4 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] space-y-1.5">
-              <div className="text-sm font-editorial font-semibold text-[#0A192F]">
-                {activeProfile.name}
-              </div>
-              <div className="text-[11px] text-[#334155]">
-                {activeProfile.roleLabel}
-              </div>
-              <div className="pt-2 border-t border-[#BFDBFE] text-[11px] font-medium text-[#1E3A8A]">
+          <div className="mt-6 pt-4 border-t border-[#E2E8F0] px-3 space-y-3 text-[11px] text-[#64748B]">
+            <div>
+              <div className="text-xs font-medium text-[#0A192F]">{activeProfile.name}</div>
+              <div>{activeProfile.roleLabel}</div>
+              <div className="mt-1 text-[#1E3A8A]">
                 Carteira:{' '}
-                {activeProfile.allowedClients.includes('*')
-                  ? 'Todas (Global)'
-                  : activeProfile.allowedClients.join(', ')}
+                {activeProfile.allowedClients.includes('*') ? 'todas' : activeProfile.allowedClients.join(', ')}
               </div>
             </div>
-          </div>
-
-          <div className="pt-4 border-t border-[#E2E8F0] px-2 space-y-2 text-[11px] text-[#475569]">
-            <div className="pb-2 mb-1 border-b border-[#E2E8F0]">
-              <div className="text-[#64748B]">Conectado como</div>
-              <div className="text-xs font-medium text-[#0A192F] truncate" title={userEmail}>
-                {userEmail}
+            <dl className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <dt>Revisão</dt>
+                <dd className="font-medium text-[#0A192F]">
+                  {state.modo_operacao === 'piloto_sombra'
+                    ? '100% humana'
+                    : state.modo_operacao === 'producao'
+                    ? 'Automática segura'
+                    : 'Teste guiado'}
+                </dd>
               </div>
-            </div>
-            <div className="text-xs text-[#0A192F] font-semibold">Resumo de segurança</div>
-            <div className="flex items-center justify-between">
-              <span>Modo de Revisão:</span>
-              <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1E3A8A] font-semibold">
-                {state.modo_operacao === 'piloto_sombra'
-                  ? '100% Humano'
-                  : state.modo_operacao === 'producao'
-                  ? 'Automático Seguro'
-                  : 'Teste Guiado'}
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span>Precisão da IA:</span>
-              <span className="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] font-semibold">
-                98,5% Verificada
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span>Lei 14.905/2024:</span>
-              <span
-                className={`px-2 py-0.5 rounded-full font-semibold ${
-                  state.lei14905Active
-                    ? 'bg-[#FFF1F2] text-[#E11D48]'
-                    : 'bg-[#ECFDF5] text-[#047857]'
-                }`}
-              >
-                {state.lei14905Active ? 'Em Vigor' : 'Texto Antigo'}
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <dt>Precisão da leitura</dt>
+                <dd className="font-medium text-[#047857]">98,5%</dd>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <dt>Lei 14.905/2024</dt>
+                <dd className={`font-medium ${state.lei14905Active ? 'text-[#BE123C]' : 'text-[#047857]'}`}>
+                  {state.lei14905Active ? 'Em vigor' : 'Texto anterior'}
+                </dd>
+              </div>
+            </dl>
+            <div className="truncate" title={userEmail}>
+              {userEmail}
             </div>
           </div>
         </aside>
 
         {/* Main Content Viewport */}
-        <main className="flex-1 p-6 md:p-8 overflow-y-auto max-w-[1360px]">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1360px]">
           {toastMessage && (
             <div
               role="status"
@@ -1127,6 +1133,7 @@ export default function App({ userEmail, onLogout }: AppProps) {
               onChangeOperationMode={handleChangeOperationMode}
               onRegisterCentralEvent={handleRegisterCentralEvent}
               onDecideExceptionDraft={handleDecideExceptionDraft}
+              onRecordSuggestionDecision={handleRecordSuggestionDecision}
             />
           )}
 

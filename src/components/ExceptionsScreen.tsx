@@ -40,13 +40,10 @@ export const ExceptionsScreen: React.FC<ExceptionsScreenProps> = ({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E8F0] pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FCD34D] text-xs font-semibold text-[#B45309]">
-            <CalendarClock className="w-3.5 h-3.5" />
-            <span>APROVAÇÕES ESPECIAIS COM PRAZO DE VALIDADE E CONTROLE DE VENCIMENTO</span>
-          </div>
-          <h1 className="mt-2 text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
-            Cofre de Exceções &amp; Prazos de Validade
+          <h1 className="text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
+            Exceções aprovadas
           </h1>
+          <p className="mt-1 text-sm text-[#64748B]">Aprovações especiais com prazo de validade e controle de vencimento.</p>
         </div>
         <div className="px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs text-[#1E3A8A]">
           Visão filtrada para: <strong className="font-semibold">{activeProfile.name}</strong> ({activeProfile.shortRole})
@@ -132,14 +129,14 @@ export const ExceptionsScreen: React.FC<ExceptionsScreenProps> = ({
                 </div>
 
                 {isBroken ? (
-                  <span className="px-3 py-1 rounded-full bg-[#E11D48] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs">
+                  <span className="px-3 py-1 rounded-full bg-[#E11D48] text-white text-xs font-semibold flex items-center gap-1.5">
                     <AlertCircle className="w-3.5 h-3.5" />
                     <span>
                       {exc.simulatedExpired ? 'PRAZO VENCIDO • BLOQUEADA' : 'CLIENTE NÃO AUTORIZADO'}
                     </span>
                   </span>
                 ) : exc.id === 'EXC_WPP_42' ? (
-                  <span className="px-3 py-1 rounded-full bg-[#D97706] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs">
+                  <span className="px-3 py-1 rounded-full bg-[#D97706] text-white text-xs font-semibold flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     <span>VENCE EM {exc.daysUntilExpiration} DIAS • ATENÇÃO</span>
                   </span>
@@ -250,7 +247,7 @@ export const ExceptionsScreen: React.FC<ExceptionsScreenProps> = ({
                   }
                   className="px-3.5 py-1.5 rounded-full bg-[#EFF6FF] hover:bg-[#DBEAFE] text-xs font-semibold text-[#1E3A8A] transition-colors cursor-pointer"
                 >
-                  Ver na Matriz Viva →
+                  Ver na Situação dos contratos →
                 </button>
               </div>
 

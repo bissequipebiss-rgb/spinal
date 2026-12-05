@@ -26,7 +26,7 @@ interface ModuleCard {
 
 const MODULES: ModuleCard[] = [
   {
-    title: 'Mesa de Revisão',
+    title: 'Pendências do dia',
     icon: Compass,
     category: 'Revisar',
     text: 'O ponto de partida do dia. Busque por cliente, contrato, tema ou tipo de pendência e veja o que conferir primeiro.',
@@ -37,7 +37,7 @@ const MODULES: ModuleCard[] = [
     surface: 'bg-[#DBEAFE]',
   },
   {
-    title: 'Conferência de Leitura',
+    title: 'Leituras a confirmar',
     icon: SlidersHorizontal,
     category: 'Revisar',
     text: 'Cláusulas em que a leitura da IA não atingiu a concordância calibrada. Um advogado confirma ou corrige o valor.',
@@ -48,7 +48,7 @@ const MODULES: ModuleCard[] = [
     surface: 'bg-[#E0E7FF]',
   },
   {
-    title: 'Matriz Viva',
+    title: 'Situação dos contratos',
     icon: Grid,
     category: 'Revisar',
     text: 'O status de cada cláusula de cada contrato: vigente, exceção, alterar, restrito ou aguardando conferência.',
@@ -60,7 +60,7 @@ const MODULES: ModuleCard[] = [
     surface: 'bg-[#D1FAE5]',
   },
   {
-    title: 'Assistente & Timeline',
+    title: 'Assistente jurídico',
     icon: Sparkles,
     category: 'Revisar',
     text: 'Diagnóstico cronológico de um contrato, com o trecho e a página de origem. Respeita o portão estatístico e o escopo de quem pergunta.',
@@ -71,7 +71,7 @@ const MODULES: ModuleCard[] = [
     surface: 'bg-[#E0F2FE]',
   },
   {
-    title: 'Playbook & Leis',
+    title: 'Teses e legislação',
     icon: BookOpen,
     category: 'Decidir',
     text: 'As posições padrão do escritório ligadas às normas que as sustentam. Nova redação só entra com aprovação do sócio.',
@@ -82,7 +82,7 @@ const MODULES: ModuleCard[] = [
     surface: 'bg-[#F1F5F9]',
   },
   {
-    title: 'Cofre de Exceções',
+    title: 'Exceções aprovadas',
     icon: Mail,
     category: 'Decidir',
     text: 'Exceções concedidas por e-mail, WhatsApp ou decisão do sócio, com validade, cliente e escopo. Vencida, a exceção deixa de valer.',
@@ -93,7 +93,7 @@ const MODULES: ModuleCard[] = [
     surface: 'bg-[#FEF3C7]',
   },
   {
-    title: 'Qualidade & Auditoria',
+    title: 'Auditoria e qualidade',
     icon: Shield,
     category: 'Auditar',
     text: 'Calibração ativa, gatilhos de recalibração, auditoria amostral cega, decisões do sócio e a trilha completa de cada ação.',

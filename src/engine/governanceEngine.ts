@@ -304,7 +304,8 @@ export interface AuditLogEntry {
     | 'EVENTO_CENTRAL'
     | 'DECISAO_SOCIO'
     | 'AUDITORIA_AMOSTRAL'
-    | 'RECALIBRACAO';
+    | 'RECALIBRACAO'
+    | 'DECISAO_SUGESTAO';
   summary: string;
   ruleReference: string;
   severity: 'INFO' | 'WARNING' | 'CRITICAL' | 'SUCCESS';

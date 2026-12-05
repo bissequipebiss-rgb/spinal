@@ -45,12 +45,10 @@ export const MatrixScreen: React.FC<MatrixScreenProps> = ({
       {/* Header & Filter Bar */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E2E8F0] pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#1E3A8A] border border-[#BFDBFE] text-xs font-medium">
-            <span>VISÃO GERAL POR CLÁUSULA • CLIQUE EM QUALQUER CÉLULA PARA ABRIR O DETALHAMENTO</span>
-          </div>
-          <h1 className="mt-2 text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
-            Matriz de Vigência — Contratos &amp; Prazos
+          <h1 className="text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
+            Situação dos contratos
           </h1>
+          <p className="mt-1 text-sm text-[#64748B]">Visão por cláusula. Clique em uma célula para ver o detalhe.</p>
         </div>
 
         {/* Interactive Filter Segmented Control (Pill Format) */}
@@ -102,7 +100,7 @@ export const MatrixScreen: React.FC<MatrixScreenProps> = ({
       </div>
 
       {/* Main Matrix Table */}
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-x-auto shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-x-auto">
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">

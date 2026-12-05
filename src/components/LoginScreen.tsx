@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from 'lucide-react';
+import { SpinalLogo } from './brand/SpinalLogo';
 import { authenticate, normalizeEmail, readRememberedEmail } from '../auth/session';
 
 interface LoginScreenProps {
@@ -43,20 +44,10 @@ const PREVIEW_ROWS: { contract: string; cells: PreviewStatus[] }[] = [
 ];
 
 const HIGHLIGHTS: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Compass, title: 'Mesa de Revisão', text: 'O que conferir hoje, por cliente e por contrato.' },
-  { icon: Grid, title: 'Matriz Viva', text: 'Vigência de cada cláusula frente ao playbook e à lei.' },
-  { icon: Shield, title: 'Qualidade & Auditoria', text: 'Cada leitura e decisão registrada na trilha.' },
+  { icon: Compass, title: 'Pendências do dia', text: 'O que conferir hoje, por cliente e por contrato.' },
+  { icon: Grid, title: 'Situação dos contratos', text: 'Vigência de cada cláusula frente ao playbook e à lei.' },
+  { icon: Shield, title: 'Auditoria e qualidade', text: 'Cada leitura e decisão registrada na trilha.' },
 ];
-
-function SpinalMark({ className = '' }: { className?: string }) {
-  return (
-    <span
-      className={`inline-flex items-center px-3.5 py-1 rounded-full bg-[#1E3A8A] border border-[#3B82F6]/50 text-white font-editorial font-bold tracking-wider ${className}`}
-    >
-      SPINAL
-    </span>
-  );
-}
 
 export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
   const [email, setEmail] = useState(() => readRememberedEmail());
@@ -116,7 +107,7 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
       <aside className="hidden lg:flex flex-col justify-between gap-10 bg-[#0A192F] text-white px-12 xl:px-16 py-10">
         <div className="flex items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <SpinalMark className="text-lg" />
+            <SpinalLogo tone="light" size="md" />
             <span className="hidden xl:inline text-xs text-[#93C5FD] border-l border-white/15 pl-3 leading-snug">
               Governança temporal do
               <br />
@@ -144,13 +135,13 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
           </div>
 
           <figure
-            aria-label="Exemplo da Matriz Viva"
+            aria-label="Exemplo da Situação dos contratos"
             className="rounded-2xl bg-white text-[#0F172A] border border-white/10 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)] overflow-hidden"
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-[#E2E8F0]">
               <div className="flex items-center gap-2">
                 <Grid className="w-4 h-4 text-[#1E3A8A]" aria-hidden="true" />
-                <span className="text-sm font-semibold text-[#0A192F]">Matriz Viva</span>
+                <span className="text-sm font-semibold text-[#0A192F]">Situação dos contratos</span>
               </div>
               <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FFF1F2] text-[#BE123C] border border-[#FDA4AF]">
                 2 cláusulas para alterar
@@ -223,7 +214,7 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
       <main className="flex flex-col items-center justify-center px-5 py-10 sm:px-8">
         <div className="w-full max-w-[420px] space-y-6">
           <div className="lg:hidden flex flex-col items-center gap-2 text-center">
-            <SpinalMark className="text-lg" />
+            <SpinalLogo size="lg" />
             <span className="text-xs text-[#475569]">Governança temporal do conhecimento jurídico</span>
           </div>
 
@@ -233,7 +224,7 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
                 Bem-vindo de volta
               </h2>
               <p className="text-sm text-[#475569]">
-                Entre com o e-mail do escritório para abrir a Mesa de Revisão.
+                Entre com o e-mail do escritório para abrir as Pendências do dia.
               </p>
             </header>
 

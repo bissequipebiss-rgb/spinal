@@ -102,11 +102,11 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Banner — Linguagem Simples para Público Leigo */}
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <h1 className="font-editorial text-2xl md:text-3xl font-semibold text-[#0A192F]">
-              Conferência de Cláusulas — Validação Humana Simples
+              Leituras a confirmar
             </h1>
             <p className="text-xs text-[#475569] mt-1 max-w-3xl leading-relaxed">
               Nenhuma regra roda sobre leitura com dúvida. Quando o texto de uma cláusula permite mais de uma interpretação nas 5 leituras automáticas, o SPINAL pausa o alerta jurídico e apresenta as opções lado a lado para você confirmar qual leitura vale.
@@ -137,7 +137,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
       {/* Immediate Post-Confirmation Feedback Banner */}
       {lastConfirmed && (
         <div
-          className={`rounded-2xl border p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-xs ${
+          className={`rounded-2xl border p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 ${
             lastConfirmed.status === 'VIGENTE'
               ? 'bg-[#ECFDF5] border-[#6EE7B7] text-[#047857]'
               : 'bg-[#FFF1F2] border-[#FDA4AF] text-[#9F1239]'
@@ -208,7 +208,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
                   onClick={() => onSelectCellId(cell.cellId)}
                   className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all flex items-center gap-2 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#0A192F] text-white border-[#0A192F] shadow-xs'
+                      ? 'bg-[#0A192F] text-white border-[#0A192F]'
                       : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:border-[#1E3A8A]'
                   }`}
                 >
@@ -235,7 +235,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
           {activeCell && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left Column: Contract Excerpt & Plain-Language Explanation (5 cols) */}
-              <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5 shadow-xs">
+              <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5">
                 <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] pb-4">
                   <div>
                     <h2 className="font-editorial text-xl font-semibold text-[#0A192F]">
@@ -309,7 +309,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
               </div>
 
               {/* Right Column: 5 Readings Side-by-Side + Decision Action (7 cols) */}
-              <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5 shadow-xs">
+              <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5">
                 <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
                   <div>
                     <h3 className="font-editorial text-lg font-semibold text-[#0A192F]">
@@ -450,7 +450,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
                     <button
                       type="button"
                       onClick={handleConfirm}
-                      className="px-5 py-2.5 rounded-full bg-[#0A192F] text-white text-xs font-semibold hover:bg-[#1E3A8A] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                      className="px-5 py-2.5 rounded-full bg-[#0A192F] text-white text-xs font-semibold hover:bg-[#1E3A8A] transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Check className="w-4 h-4" />
                       <span>
@@ -473,7 +473,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
           )}
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 text-center space-y-2 shadow-xs">
+        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 text-center space-y-2">
           <CheckCircle2 className="w-8 h-8 text-[#047857] mx-auto" />
           <h3 className="font-editorial text-lg font-semibold text-[#0A192F]">
             Tudo conferido! Nenhuma cláusula pendente de revisão de leitura
@@ -486,7 +486,7 @@ export const ReadingReviewScreen: React.FC<ReadingReviewScreenProps> = ({
 
       {/* History of Human-Confirmed Readings */}
       {confirmedEvaluations.length > 0 && (
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4 shadow-xs">
+        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-editorial text-lg font-semibold text-[#0A192F]">

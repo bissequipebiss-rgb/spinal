@@ -254,3 +254,27 @@ Gravar na **mesma transação** da ação, com o usuário real, data/hora do ser
 - Testar cada regra da seção 4 isoladamente e a ordem de precedência.
 - Testar escopo: cada perfil só recebe contratos, células e exceções permitidos, inclusive no contexto enviado à IA.
 - Testar a atomicidade de `POST /exception-drafts/:id/decision` (falha no meio não deixa exceção órfã).
+
+## Decisões sobre sugestões de redação
+
+Na visualização do contrato (`#c-<ID>`, `SpinalPdfDocumentView`), cada ponto do contrato tem um fluxo de decisão. Hoje o estado fica no `localStorage` (`spinal.decisions.<contractId>`) e cada ação gera um evento `DECISAO_SUGESTAO` na trilha de auditoria. O backend deve persistir isso.
+
+| Status | Significado | Quem pode chegar nele |
+|---|---|---|
+| `pendente` | Sugestão ainda não decidida | estado inicial, "Desfazer", "Reabrir", "Devolver" |
+| `aceita` | Sugestão aceita sem alteração | Associado, Sênior, Sócio |
+| `ajustada` | Redação editada pelo advogado | Associado, Sênior, Sócio |
+| `enviada` | Associado enviou para aplicação | Associado |
+| `aplicada` | Redação aplicada ao contrato | Sênior, Sócio |
+| `recusada` | Recusada com motivo obrigatório | Associado, Sênior, Sócio |
+
+O Comercial só visualiza.
+
+**Tabela sugerida:** `suggestion_decisions` (`id`, `contract_id`, `clause_number`, `item_index`, `status`, `text`, `refusal_reason`, `updated_by`, `updated_at`) e `suggestion_decision_events` (`decision_id`, `actor_id`, `action`, `created_at`).
+
+**Rotas sugeridas:**
+- `GET /api/contracts/:id/suggestions`: lista as sugestões com o status atual e o histórico.
+- `POST /api/contracts/:id/suggestions/:itemId/decision` com `{ action: 'accept' | 'adjust' | 'send' | 'apply' | 'refuse' | 'reopen' | 'undo', text?, reason? }`.
+- `POST /api/contracts/:id/suggestions/bulk` com `{ action: 'accept' | 'send' | 'apply' }`.
+
+O backend deve validar a alçada pelo perfil (403 + evento `ACAO_BLOQUEADA` quando faltar permissão). `apply` deve gerar uma nova versão do documento.

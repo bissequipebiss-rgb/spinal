@@ -109,15 +109,15 @@ export const InvestigativeAgentPanel: React.FC<InvestigativeAgentPanelProps> = (
   return (
     <div className="space-y-7">
       {/* Breadcrumb + Header */}
-      <div className="border-b border-[#E6E2DA] pb-5 space-y-2">
+      <div className="border-b border-[#E2E8F0] pb-5 space-y-2">
         <nav
           aria-label="Breadcrumb do Agente Investigativo"
-          className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-[#57534E]"
+          className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-[#64748B]"
         >
           <button
             type="button"
             onClick={() => onNavigateToRadar('ALL')}
-            className="hover:text-[#7A1F2B] hover:underline cursor-pointer"
+            className="hover:text-[#1E3A8A] hover:underline cursor-pointer"
           >
             Radar Executivo
           </button>
@@ -125,34 +125,34 @@ export const InvestigativeAgentPanel: React.FC<InvestigativeAgentPanelProps> = (
           <button
             type="button"
             onClick={() => onNavigateToRadar(selectedContract.clientName)}
-            className="hover:text-[#7A1F2B] hover:underline cursor-pointer"
+            className="hover:text-[#1E3A8A] hover:underline cursor-pointer"
           >
             {selectedContract.clientName}
           </button>
           <ChevronRight className="w-3.5 h-3.5 text-[#A8A29E]" />
-          <span className="text-[#7A1F2B] font-semibold">
+          <span className="text-[#1E3A8A] font-semibold">
             Agente Investigativo ({selectedContract.title})
           </span>
         </nav>
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl md:text-3xl font-editorial font-semibold text-[#111C2D]">
-              Agente Investigativo &amp; Linha do Tempo do Problema
+            <h1 className="text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
+              Assistente jurídico
             </h1>
-            <p className="mt-1 text-xs text-[#57534E]">
+            <p className="mt-1 text-xs text-[#64748B]">
               O Agente consulta o Portão Estatístico antes de qualquer resposta: se a leitura estiver em `revisar`, indica a trava; se estiver confirmada/auto, reconstrói a origem da leitura e os marcos normativos.
             </p>
           </div>
-          <div className="px-3 py-1.5 bg-white border border-[#E6E2DA] text-xs font-mono text-[#111C2D] flex items-center gap-2 self-start lg:self-auto">
-            <Shield className="w-3.5 h-3.5 text-[#7A1F2B]" />
+          <div className="px-3 py-1.5 bg-white border border-[#E2E8F0] text-xs font-mono text-[#0A192F] flex items-center gap-2 self-start lg:self-auto">
+            <Shield className="w-3.5 h-3.5 text-[#1E3A8A]" />
             <span>{agentResponse.filteredContextNote}</span>
           </div>
         </div>
       </div>
 
       {/* Scope Anchor Selector + Question Bar */}
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-4 shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
           <div className="lg:col-span-4 space-y-1.5">
             <label
@@ -228,7 +228,7 @@ export const InvestigativeAgentPanel: React.FC<InvestigativeAgentPanelProps> = (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 space-y-5">
           <div
-            className={`p-6 rounded-2xl border border-l-4 space-y-4 shadow-xs ${
+            className={`p-6 rounded-2xl border border-l-4 space-y-4 ${
               agentResponse.diagnosisSeverity === 'BLOQUEADO'
                 ? 'bg-[#FFF1F2] border-[#FDA4AF] border-l-[#E11D48]'
                 : agentResponse.diagnosisSeverity === 'AGUARDANDO_LEITURA' ||
@@ -294,7 +294,7 @@ export const InvestigativeAgentPanel: React.FC<InvestigativeAgentPanelProps> = (
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-2.5 shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-2.5">
             <div className="text-xs font-bold text-[#0A192F]">
               SEGURANÇA E TRANSPARÊNCIA DA RESPOSTA
             </div>
@@ -306,7 +306,7 @@ export const InvestigativeAgentPanel: React.FC<InvestigativeAgentPanelProps> = (
         </div>
 
         {/* Right 7 Cols: Visual Explanatory Problem Timeline */}
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-6 shadow-xs">
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-6">
           <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
             <div>
               <div className="text-xs font-bold text-[#1D4ED8] uppercase">

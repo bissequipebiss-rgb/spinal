@@ -21,6 +21,7 @@ import {
   CentralEventAction,
   PartnerDecisionType,
   OperationMode,
+  PERSONA_PROFILES,
 } from '../engine/governanceEngine';
 import {
   SPINAL_DATA,
@@ -66,6 +67,7 @@ interface RadarScreenProps {
     decision: PartnerDecisionType,
     validUntilDate?: string
   ) => void;
+  onRecordSuggestionDecision?: (summary: string, severity: 'INFO' | 'SUCCESS' | 'WARNING') => void;
 }
 
 const SUGESTOES_ATALHO = [
@@ -94,9 +96,12 @@ function getClientTagStyle(clientId: string): string {
 }
 
 export const RadarScreen: React.FC<RadarScreenProps> = ({
+  state,
   onNavigateToPlaybook,
   onNavigateToReadingQueue,
+  onRecordSuggestionDecision,
 }) => {
+  const activeRole = state?.activeRole ?? 'SOCIO_APROVADOR';
   // Pergunta no Hero e query ativa no Chat
   const [inputText, setInputText] = useState<string>('Alfa Alimentos: o que não está válido?');
   const [submittedQuery, setSubmittedQuery] = useState<string>(
@@ -192,6 +197,10 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
         SPINAL_DATA.clientes[0];
       return (
         <SpinalPdfDocumentView
+          key={contratoAlvo.id}
+          actorName={PERSONA_PROFILES[activeRole].name}
+          role={activeRole}
+          onRecordDecision={onRecordSuggestionDecision}
           contrato={contratoAlvo}
           cliente={clienteAlvo}
           initialTrecho={focusedTrecho}
@@ -270,12 +279,9 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-editorial font-semibold text-[#0A192F]">
-              Spinal · revisão de contratos
+            <h1 className="text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
+              Pendências do dia
             </h1>
-            <span className="px-3 py-0.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-semibold text-[#1E3A8A]">
-              Mesa de Revisão
-            </span>
           </div>
           <div className="mt-1 text-xs text-[#475569] font-medium">
             {SPINAL_DATA.escritorio} · {SPINAL_DATA.hoje}
@@ -294,12 +300,12 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
       </div>
 
       {/* 2. HERO: "O que você precisa conferir hoje?" + 4 Sugestões de Atalho */}
-      <section className="bg-[#0A192F] text-white rounded-2xl p-6 space-y-4">
+      <section className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
         <div className="space-y-1">
-          <h2 className="text-xl md:text-2xl font-editorial font-semibold text-white">
+          <h2 className="text-xl md:text-2xl font-editorial font-semibold text-[#0A192F]">
             O que você precisa conferir hoje?
           </h2>
-          <p className="text-xs md:text-sm text-[#BFDBFE]">
+          <p className="text-xs md:text-sm text-[#64748B]">
             Escreva o cliente e o que quer validar. O Spinal procura nos contratos, diz o que não
             vale e o que alterar.
           </p>
@@ -315,13 +321,13 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             placeholder="Ex.: Alfa Alimentos — validar cláusula de rescisão ou o que não está válido"
-            className="w-full rounded-2xl bg-white/95 text-[#0F172A] placeholder-[#64748B] p-4 text-sm font-medium border border-[#93C5FD]/50 focus:outline-none focus:ring-2 focus:ring-[#60A5FA] resize-y"
+            className="w-full rounded-2xl bg-[#F8FAFC] text-[#0F172A] placeholder-[#94A3B8] p-4 text-sm border border-[#E2E8F0] focus:outline-none focus:border-[#1E3A8A] focus:ring-2 focus:ring-[#1E3A8A]/15 resize-y"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* 4 sugestões de atalho */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-semibold text-[#93C5FD] mr-1">Atalhos:</span>
+              <span className="text-[11px] font-medium text-[#64748B] mr-1">Atalhos:</span>
               {SUGESTOES_ATALHO.map((sug) => {
                 const isAtivo = submittedQuery === sug;
                 return (
@@ -331,8 +337,8 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
                     onClick={() => handleSelectShortcut(sug)}
                     className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                       isAtivo
-                        ? 'bg-white text-[#0A192F] font-semibold shadow-xs'
-                        : 'bg-white/10 hover:bg-white/20 text-[#E2E8F0] border border-white/15'
+                        ? 'bg-[#0A192F] text-white border border-[#0A192F]'
+                        : 'bg-white hover:border-[#94A3B8] text-[#334155] border border-[#E2E8F0]'
                     }`}
                   >
                     {sug}
@@ -349,14 +355,14 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
                     setInputText('');
                     setSubmittedQuery('');
                   }}
-                  className="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors cursor-pointer"
+                  className="px-3.5 py-2 rounded-full hover:bg-[#F1F5F9] text-xs font-medium text-[#475569] transition-colors cursor-pointer"
                 >
                   Ver todos
                 </button>
               )}
               <button
                 type="submit"
-                className="px-5 py-2 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-full bg-[#0A192F] hover:bg-[#1E3A8A] text-white text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>Perguntar</span>
@@ -367,10 +373,10 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
       </section>
 
       {/* 3. OS 3 KPIs / ATALHOS DE NAVEGAÇÃO (Clicáveis, abrem e rolam até o Painel) */}
-      <nav aria-label="Atalhos da Mesa de Revisão" className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <nav aria-label="Atalhos de Pendências do dia" className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* KPI 1: Contratos em revisão */}
         <div
-          className={`bg-white rounded-2xl border p-4 flex items-center justify-between gap-3 transition-all shadow-xs ${
+          className={`bg-white rounded-2xl border p-4 flex items-center justify-between gap-3 transition-all ${
             painelAtivo === 'CONTRATOS'
               ? 'border-[#1E3A8A] ring-2 ring-[#1E3A8A]/15'
               : 'border-[#CBD5E1]'
@@ -413,7 +419,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
 
         {/* KPI 2: Clientes */}
         <div
-          className={`bg-white rounded-2xl border p-4 flex items-center justify-between gap-3 transition-all shadow-xs ${
+          className={`bg-white rounded-2xl border p-4 flex items-center justify-between gap-3 transition-all ${
             painelAtivo === 'CLIENTES'
               ? 'border-[#1E3A8A] ring-2 ring-[#1E3A8A]/15'
               : 'border-[#CBD5E1]'
@@ -456,7 +462,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
 
         {/* KPI 3: Alertas de revisão */}
         <div
-          className={`bg-white rounded-2xl border p-4 flex items-center justify-between gap-3 transition-all shadow-xs ${
+          className={`bg-white rounded-2xl border p-4 flex items-center justify-between gap-3 transition-all ${
             painelAtivo === 'ALERTAS'
               ? 'border-[#E11D48] ring-2 ring-[#E11D48]/15'
               : 'border-[#CBD5E1]'
@@ -501,7 +507,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
       {/* 4. CHAT: Pergunta do usuário, resposta curta (baseada nos contratos) e cards de alerta */}
       <section
         aria-live="polite"
-        className="bg-white rounded-2xl border border-[#CBD5E1] p-6 space-y-5 shadow-xs"
+        className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -619,7 +625,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
                         className="px-3.5 py-1.5 rounded-full bg-[#0A192F] hover:bg-[#1E3A8A] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <FileSearch className="w-3.5 h-3.5" />
-                        <span>Ver no documento (#{contrato.id})</span>
+                        <span>Abrir e decidir</span>
                       </button>
 
                       <button
@@ -663,7 +669,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
 
       {/* 5. AVISO DE PLAYBOOK (Posições afetadas por mudança de lei — ex.: Lei 14.905) */}
       {posicoesSuspeitas.length > 0 && (
-        <section className="bg-[#FFFBEB] rounded-2xl border border-[#FCD34D] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+        <section className="bg-[#FFFBEB] rounded-2xl border border-[#FCD34D] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3 py-0.5 rounded-full bg-[#D97706] text-white text-xs font-bold flex items-center gap-1.5">
@@ -698,7 +704,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
                 onClick={onNavigateToPlaybook}
                 className="px-4 py-2 rounded-full bg-white hover:bg-[#FEF3C7] text-[#92400E] border border-[#FCD34D] text-xs font-semibold cursor-pointer"
               >
-                Abrir Playbook &amp; Leis →
+                Abrir Teses e legislação →
               </button>
             )}
           </div>
@@ -709,7 +715,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
       {painelAtivo && (
         <section
           id="spinal-painel-revisao"
-          className="bg-white rounded-2xl border border-[#CBD5E1] p-6 space-y-5 shadow-xs"
+          className="bg-white rounded-2xl border border-[#E2E8F0] p-6 space-y-5"
         >
           {/* Seletor rápido de abas dentro do Painel */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">

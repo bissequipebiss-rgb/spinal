@@ -41,17 +41,17 @@ src/
 ├── engine/
 │   ├── governanceEngine.ts      # Tipos de domínio, dados seed, RBAC, motor de regras, portão estatístico,
 │   │                            # priorização de alertas, chance de aprovação, agente investigativo
-│   └── spinalSearchEngine.ts    # Dataset da Mesa de Revisão + busca determinística em linguagem natural
+│   └── spinalSearchEngine.ts    # Dataset da Pendências do dia + busca determinística em linguagem natural
 └── components/
     ├── LoginScreen.tsx
-    ├── RadarScreen.tsx              # Mesa de Revisão (busca, pendências por contrato/cliente)
-    ├── ReadingReviewScreen.tsx      # Conferência de Leitura (fila do portão estatístico)
-    ├── MatrixScreen.tsx             # Matriz Viva (contrato × cláusula)
+    ├── RadarScreen.tsx              # Pendências do dia (busca, pendências por contrato/cliente)
+    ├── ReadingReviewScreen.tsx      # Leituras a confirmar (fila do portão estatístico)
+    ├── MatrixScreen.tsx             # Situação dos contratos (contrato × cláusula)
     ├── InspectorDrawer.tsx          # Detalhe da célula: regra, norma, playbook, exceção, análise
-    ├── InvestigativeAgentPanel.tsx  # Assistente & Timeline
-    ├── PlaybookScreen.tsx           # Playbook & Leis
-    ├── ExceptionsScreen.tsx         # Cofre de Exceções
-    ├── GovernanceScreen.tsx         # Qualidade & Auditoria (calibração, auditoria cega, decisões, log)
+    ├── InvestigativeAgentPanel.tsx  # Assistente jurídico
+    ├── PlaybookScreen.tsx           # Teses e legislação
+    ├── ExceptionsScreen.tsx         # Exceções aprovadas
+    ├── GovernanceScreen.tsx         # Auditoria e qualidade (calibração, auditoria cega, decisões, log)
     ├── ContractExcerptModal.tsx     # Trecho do contrato com destaque (antes/depois)
     └── SpinalPdfDocumentView.tsx    # Visualização paginada do documento
 ```
@@ -60,13 +60,13 @@ src/
 
 | Tela | Para que serve |
 | --- | --- |
-| **Mesa de Revisão** | Ponto de entrada. Busca por cliente, contrato, tema ou tipo de pendência; lista o que conferir hoje. |
-| **Conferência de Leitura** | Cláusulas cuja leitura por IA não atingiu a concordância calibrada; um humano confirma ou corrige. |
-| **Matriz Viva** | Status de cada cláusula de cada contrato: `VIGENTE`, `EXCECAO`, `QUEBRADO`, `RESTRITO`, `AGUARDANDO_CONFIRMACAO_LEITURA`. |
-| **Assistente & Timeline** | Diagnóstico cronológico de um contrato respeitando o portão estatístico e o escopo do perfil. |
-| **Playbook & Leis** | Posições padrão do escritório e normas vinculadas; aprovação de nova redação (só sócio). |
-| **Cofre de Exceções** | Exceções concedidas (WhatsApp, e-mail, decisão de sócio) com validade e escopo. |
-| **Qualidade & Auditoria** | Calibração ativa, gatilhos de recalibração, auditoria amostral cega, decisões de sócio e trilha de auditoria. |
+| **Pendências do dia** | Ponto de entrada. Busca por cliente, contrato, tema ou tipo de pendência; lista o que conferir hoje. |
+| **Leituras a confirmar** | Cláusulas cuja leitura por IA não atingiu a concordância calibrada; um humano confirma ou corrige. |
+| **Situação dos contratos** | Status de cada cláusula de cada contrato: `VIGENTE`, `EXCECAO`, `QUEBRADO`, `RESTRITO`, `AGUARDANDO_CONFIRMACAO_LEITURA`. |
+| **Assistente jurídico** | Diagnóstico cronológico de um contrato respeitando o portão estatístico e o escopo do perfil. |
+| **Teses e legislação** | Posições padrão do escritório e normas vinculadas; aprovação de nova redação (só sócio). |
+| **Exceções aprovadas** | Exceções concedidas (WhatsApp, e-mail, decisão de sócio) com validade e escopo. |
+| **Auditoria e qualidade** | Calibração ativa, gatilhos de recalibração, auditoria amostral cega, decisões de sócio e trilha de auditoria. |
 
 ## Próximos passos
 

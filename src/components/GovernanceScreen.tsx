@@ -79,7 +79,7 @@ export const GovernanceScreen: React.FC<GovernanceScreenProps> = ({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E8F0] pb-5">
         <div>
           <h1 className="text-2xl md:text-3xl font-editorial font-semibold text-[#0A192F]">
-            Painel de Qualidade da IA, Segurança &amp; Auditoria
+            Auditoria e qualidade
           </h1>
           <p className="mt-1 text-sm text-[#475569]">
             Qualidade da leitura automática, revisão por amostragem e perfis de acesso.
@@ -121,7 +121,7 @@ export const GovernanceScreen: React.FC<GovernanceScreenProps> = ({
                 <button
                   type="button"
                   onClick={onRunRecalibration}
-                  className="px-4 py-1.5 rounded-full bg-[#0A192F] hover:bg-[#1E3A8A] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                  className="px-4 py-1.5 rounded-full bg-[#0A192F] hover:bg-[#1E3A8A] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Atualizar Padrão de Qualidade</span>
@@ -429,7 +429,7 @@ export const GovernanceScreen: React.FC<GovernanceScreenProps> = ({
                         <button
                           type="button"
                           onClick={() => onSubmitBlindAudit(aud.auditoria_id, currentOption)}
-                          className="px-5 py-2 rounded-full bg-[#0A192F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+                          className="px-5 py-2 rounded-full bg-[#0A192F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition-colors cursor-pointer"
                         >
                           Confirmar Minha Leitura &amp; Comparar com a IA
                         </button>

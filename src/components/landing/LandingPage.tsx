@@ -15,6 +15,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
+import { SpinalLogo } from '../brand/SpinalLogo';
 import { HeroDiagram } from './HeroDiagram';
 import { RevealText } from './RevealText';
 import { ModulesCarousel } from './ModulesCarousel';
@@ -88,18 +89,6 @@ const QUALITY_BARS = [
   { label: 'Concordância exigida depois de um erro na amostra', value: 100, display: '100%' },
 ];
 
-function SpinalMark({ inverted = false }: { inverted?: boolean }) {
-  return (
-    <span
-      className={`inline-flex items-center px-3.5 py-1 rounded-full border font-editorial font-bold tracking-wider text-lg ${
-        inverted ? 'bg-[#1E3A8A] border-[#3B82F6]/50 text-white' : 'bg-[#0A192F] border-[#0A192F] text-white'
-      }`}
-    >
-      SPINAL
-    </span>
-  );
-}
-
 function Eyebrow({ children, dark = false }: { children: string; dark?: boolean }) {
   return (
     <span
@@ -166,7 +155,7 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
         >
           <div className="max-w-6xl mx-auto h-16 px-5 sm:px-6 flex items-center justify-between gap-4 sm:gap-6">
             <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })} aria-label="Voltar ao topo" className="cursor-pointer">
-              <SpinalMark />
+              <SpinalLogo />
             </button>
             <nav aria-label="Seções principais" className="hidden md:flex items-center gap-1">
               {NAV.map((item) => (
@@ -354,7 +343,7 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                     <h3 className="text-lg font-semibold text-[#0A192F]">Cinco leituras por cláusula</h3>
                     <p className="text-sm leading-relaxed text-[#475569]">
                       A IA lê cada cláusula cinco vezes. Se a concordância fica abaixo do limite calibrado, a cláusula
-                      vai para a Conferência de Leitura e um advogado confirma o valor.
+                      vai para Leituras a confirmar e um advogado confirma o valor.
                     </p>
                   </div>
                 </motion.article>
@@ -571,7 +560,7 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                 Comece pela carteira que <span className="text-[#1E3A8A]/70">mais preocupa o escritório.</span>
               </h2>
               <p className="max-w-xl mx-auto text-base leading-relaxed text-[#475569]">
-                Entre com o e-mail do escritório e abra a Mesa de Revisão com as pendências de hoje.
+                Entre com o e-mail do escritório e abra as Pendências do dia.
               </p>
               <PrimaryButton onClick={onEnter}>{enterLabel}</PrimaryButton>
             </motion.div>
@@ -581,7 +570,7 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
         <footer className="border-t border-[#E2E8F0]">
           <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#64748B]">
             <div className="flex items-center gap-3">
-              <SpinalMark inverted />
+              <SpinalLogo size="sm" />
               <span>© 2026 Spinal</span>
             </div>
             <nav aria-label="Rodapé" className="flex flex-wrap items-center justify-center gap-x-5">
