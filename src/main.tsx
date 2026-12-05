@@ -11,8 +11,8 @@ function Root() {
   if (!userEmail) {
     return (
       <LoginScreen
-        onAuthenticated={(email) => {
-          writeSession(email);
+        onAuthenticated={(email, remember) => {
+          writeSession(email, remember);
           setUserEmail(email);
         }}
       />
