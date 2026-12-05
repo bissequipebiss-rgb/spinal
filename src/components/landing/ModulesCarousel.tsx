@@ -126,7 +126,7 @@ export function ModulesCarousel() {
     <div className="space-y-8">
       <div
         ref={trackRef}
-        className="flex gap-6 overflow-x-auto snap-x snap-mandatory px-6 sm:px-10 lg:px-[max(2.5rem,calc((100vw_-_72rem)/2))] scroll-px-6 sm:scroll-px-10 lg:scroll-px-[max(2.5rem,calc((100vw_-_72rem)/2))] pt-6 pb-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-6 overflow-x-auto snap-x snap-mandatory px-5 sm:px-10 lg:px-[max(2.5rem,calc((100vw_-_72rem)/2))] scroll-px-5 sm:scroll-px-10 lg:scroll-px-[max(2.5rem,calc((100vw_-_72rem)/2))] pt-6 pb-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         aria-label="Módulos do Spinal"
         role="region"
         tabIndex={0}
@@ -142,7 +142,7 @@ export function ModulesCarousel() {
               transition={{ duration: 0.6, delay: (i % 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
               style={{ rotate: reduce ? 0 : TILTS[i % TILTS.length] }}
               whileHover={reduce ? undefined : { rotate: 0, y: -6 }}
-              className="snap-start shrink-0 w-[290px] sm:w-[320px] rounded-[28px] bg-white border border-[#E2E8F0] p-3 shadow-[0_18px_40px_-24px_rgba(10,25,47,0.45)]"
+              className="snap-start shrink-0 w-[min(290px,calc(100vw-56px))] sm:w-[320px] rounded-[28px] bg-white border border-[#E2E8F0] p-3 shadow-[0_18px_40px_-24px_rgba(10,25,47,0.45)]"
             >
               <div className={`h-44 rounded-[20px] ${m.surface} p-5 flex flex-col justify-between`}>
                 <span className="inline-flex w-10 h-10 items-center justify-center rounded-xl bg-white/80 border border-white">

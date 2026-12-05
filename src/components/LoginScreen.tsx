@@ -117,7 +117,7 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
         <div className="flex items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <SpinalMark className="text-lg" />
-            <span className="text-xs text-[#93C5FD] border-l border-white/15 pl-3 leading-snug">
+            <span className="hidden xl:inline text-xs text-[#93C5FD] border-l border-white/15 pl-3 leading-snug">
               Governança temporal do
               <br />
               conhecimento jurídico
@@ -125,7 +125,7 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
           </div>
           <a
             href="#/conheca"
-            className="group inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 h-9 text-xs font-semibold text-white hover:bg-white hover:text-[#0A192F] transition-colors"
+            className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 px-3.5 h-9 text-xs font-semibold text-white hover:bg-white hover:text-[#0A192F] transition-colors"
           >
             Conheça o Spinal
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -135,11 +135,11 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
         <div className="space-y-8 max-w-xl">
           <div className="space-y-4">
             <h1 className="font-editorial text-4xl xl:text-[2.75rem] font-semibold leading-[1.12] text-balance">
-              Cada cláusula conferida contra o playbook e a lei em vigor.
+              O maior ativo jurídico do seu escritório pode estar escondido dentro dele.
             </h1>
             <p className="text-sm leading-relaxed text-[#BFDBFE] max-w-[54ch]">
-              O Spinal lê os contratos da carteira, aponta o que deixou de valer e o que precisa
-              mudar, e registra cada decisão para auditoria.
+              O Spinal conecta e monitora o conhecimento jurídico do escritório para que sua equipe
+              saiba exatamente o que pode aplicar, quando e em quais condições.
             </p>
           </div>
 

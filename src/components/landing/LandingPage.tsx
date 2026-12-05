@@ -8,9 +8,11 @@ import {
   FileSearch,
   Gavel,
   Lock,
+  Menu,
   Scale,
   ShieldCheck,
   UserCheck,
+  X,
   type LucideIcon,
 } from 'lucide-react';
 import { HeroDiagram } from './HeroDiagram';
@@ -127,6 +129,7 @@ function PrimaryButton({ onClick, children }: { onClick: () => void; children: s
 export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const modulesRef = useRef<HTMLElement>(null);
   const { scrollYProgress: modulesProgress } = useScroll({ target: modulesRef, offset: ['start end', 'end start'] });
   const shapeY1 = useTransform(modulesProgress, [0, 1], [80, -80]);
@@ -147,6 +150,7 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
   }, []);
 
   const goTo = (id: string) => {
+    setMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
 
@@ -157,14 +161,14 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
       <div className="min-h-screen bg-[#F4F7FB] text-[#0F172A] landing-grid">
         <header
           className={`sticky top-0 z-30 transition-colors ${
-            scrolled ? 'bg-[#F4F7FB]/90 backdrop-blur border-b border-[#E2E8F0]' : 'bg-transparent border-b border-transparent'
+            scrolled || menuOpen ? 'bg-[#F4F7FB]/95 backdrop-blur border-b border-[#E2E8F0]' : 'bg-transparent border-b border-transparent'
           }`}
         >
-          <div className="max-w-6xl mx-auto h-16 px-6 flex items-center justify-between gap-6">
+          <div className="max-w-6xl mx-auto h-16 px-5 sm:px-6 flex items-center justify-between gap-4 sm:gap-6">
             <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })} aria-label="Voltar ao topo" className="cursor-pointer">
               <SpinalMark />
             </button>
-            <nav aria-label="Seções" className="hidden md:flex items-center gap-1">
+            <nav aria-label="Seções principais" className="hidden md:flex items-center gap-1">
               {NAV.map((item) => (
                 <button
                   key={item.id}
@@ -176,14 +180,41 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                 </button>
               ))}
             </nav>
-            <button
-              type="button"
-              onClick={onEnter}
-              className="h-10 px-5 rounded-full bg-[#0A192F] text-white text-sm font-semibold hover:bg-[#1E3A8A] transition-colors cursor-pointer"
-            >
-              {isAuthenticated ? 'Abrir' : 'Entrar'}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onEnter}
+                className="h-10 px-5 rounded-full bg-[#0A192F] text-white text-sm font-semibold hover:bg-[#1E3A8A] transition-colors cursor-pointer"
+              >
+                {isAuthenticated ? 'Abrir' : 'Entrar'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-expanded={menuOpen}
+                aria-controls="landing-menu"
+                aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+                className="md:hidden inline-flex w-10 h-10 items-center justify-center rounded-full border border-[#CBD5E1] bg-white text-[#0A192F] hover:border-[#1E3A8A] transition-colors cursor-pointer"
+              >
+                {menuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+              </button>
+            </div>
           </div>
+          {menuOpen && (
+            <nav id="landing-menu" aria-label="Seções" className="md:hidden absolute inset-x-0 top-full bg-[#F4F7FB] border-y border-[#E2E8F0] px-5 pb-4 pt-2 shadow-[0_16px_32px_-20px_rgba(10,25,47,0.35)]">
+              {NAV.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => goTo(item.id)}
+                  className="flex w-full items-center justify-between h-12 border-b border-[#E2E8F0] last:border-b-0 text-base font-medium text-[#0A192F] cursor-pointer"
+                >
+                  {item.label}
+                  <ArrowRight className="w-4 h-4 text-[#64748B]" aria-hidden="true" />
+                </button>
+              ))}
+            </nav>
+          )}
         </header>
 
         <main>
@@ -210,31 +241,30 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
               </motion.span>
             ))}
 
-            <div className="relative max-w-4xl mx-auto px-6 text-center space-y-7">
+            <div className="relative max-w-4xl mx-auto px-5 sm:px-6 text-center space-y-6 sm:space-y-7">
               <motion.div {...fadeUp} transition={{ duration: 0.6, ease }}>
                 <Eyebrow>Governança temporal do conhecimento jurídico</Eyebrow>
               </motion.div>
               <motion.h1
                 {...fadeUp}
                 transition={{ duration: 0.8, delay: 0.08, ease }}
-                className="font-editorial text-[2.6rem] leading-[1.06] sm:text-6xl lg:text-[4.5rem] font-semibold tracking-[-0.02em] text-[#0A192F] text-balance"
+                className="font-editorial text-[2.15rem] leading-[1.08] min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.5rem] font-semibold tracking-[-0.02em] text-[#0A192F] text-balance"
               >
-                Cada cláusula da carteira conferida contra{' '}
-                <span className="text-[#1E3A8A]/70">a lei que vale hoje.</span>
+                O maior ativo jurídico do seu escritório{' '}
+                <span className="text-[#1E3A8A]/70">pode estar escondido dentro dele.</span>
               </motion.h1>
               <motion.p
                 {...fadeUp}
                 transition={{ duration: 0.8, delay: 0.16, ease }}
                 className="max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-[#475569] text-pretty"
               >
-                O Spinal lê os contratos do escritório, compara cada cláusula com o playbook e com as normas em vigor e
-                mostra o que deixou de valer, o que é exceção e quem precisa decidir. Cada passo fica registrado para
-                auditoria.
+                O Spinal conecta e monitora o conhecimento jurídico do escritório para que sua equipe saiba exatamente o
+                que pode aplicar, quando e em quais condições.
               </motion.p>
               <motion.div
                 {...fadeUp}
                 transition={{ duration: 0.8, delay: 0.24, ease }}
-                className="flex flex-col sm:flex-row items-center justify-center gap-3"
+                className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-xs sm:max-w-none mx-auto"
               >
                 <PrimaryButton onClick={onEnter}>{enterLabel}</PrimaryButton>
                 <button
@@ -250,7 +280,7 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
             <div className="relative max-w-4xl mx-auto px-6 mt-16 hidden sm:block">
               <HeroDiagram />
             </div>
-            <ol className="sm:hidden mt-12 mx-6 space-y-2 text-sm" aria-label="Como uma mudança na lei chega ao contrato">
+            <ol className="sm:hidden mt-12 mx-5 space-y-2 text-sm" aria-label="Como uma mudança na lei chega ao contrato">
               {[
                 ['Lei 14.905/2024', 'altera a taxa de juros de mora'],
                 ['Playbook #P01', 'posição de juros de mora do escritório'],
@@ -259,29 +289,29 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                 ['NDA · Confidencialidade', 'Vigente'],
               ].map(([title, desc]) => (
                 <li key={title} className="flex items-center justify-between gap-3 rounded-xl bg-white border border-[#E2E8F0] px-4 py-3">
-                  <span className="font-medium text-[#0A192F]">{title}</span>
-                  <span className="text-xs text-[#475569] text-right">{desc}</span>
+                  <span className="font-medium text-[#0A192F] min-w-0">{title}</span>
+                  <span className="text-xs text-[#475569] text-right shrink-0 max-w-[50%]">{desc}</span>
                 </li>
               ))}
             </ol>
           </section>
 
           {/* Manifesto */}
-          <section className="bg-[#0A192F] text-white py-24 sm:py-32">
+          <section className="bg-[#0A192F] text-white py-20 sm:py-32">
             <div className="max-w-5xl mx-auto px-6 space-y-10">
               <motion.div {...fadeUp}>
                 <Eyebrow dark>Por que o Spinal existe</Eyebrow>
               </motion.div>
               <RevealText
-                className="font-editorial text-3xl sm:text-5xl leading-[1.18] font-medium text-balance"
+                className="font-editorial text-[1.75rem] min-[400px]:text-3xl sm:text-5xl leading-[1.18] font-medium text-balance"
                 text="A lei muda, o playbook é revisado, e o contrato assinado continua igual. O Spinal aponta, *cláusula por cláusula,* o que deixou de valer, o que foi concedido como exceção e *quem precisa decidir.*"
               />
             </div>
           </section>
 
           {/* Como funciona */}
-          <section id="como-funciona" className="scroll-mt-20 py-24 sm:py-32">
-            <div className="max-w-6xl mx-auto px-6 space-y-14">
+          <section id="como-funciona" className="scroll-mt-20 py-20 sm:py-32">
+            <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-12 sm:space-y-14">
               <motion.div {...fadeUp} className="max-w-3xl mx-auto text-center space-y-5">
                 <h2 className="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.1] tracking-[-0.01em] text-[#0A192F] text-balance">
                   Da leitura à decisão, <span className="text-[#1E3A8A]/70">com regra e com prova</span>
@@ -292,8 +322,8 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                 </p>
               </motion.div>
 
-              <div className="grid md:grid-cols-3 gap-6">
-                <motion.article {...fadeUp} transition={{ duration: 0.7, ease }} className="rounded-3xl bg-white border border-[#E2E8F0] p-3 shadow-[0_12px_32px_-24px_rgba(10,25,47,0.4)]">
+              <div className="grid gap-6 max-w-xl mx-auto lg:max-w-none lg:grid-cols-3">
+                <motion.article {...fadeUp} transition={{ duration: 0.7, ease }} className="min-w-0 rounded-3xl bg-white border border-[#E2E8F0] p-3 shadow-[0_12px_32px_-24px_rgba(10,25,47,0.4)]">
                   <div className="h-52 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 flex flex-col justify-center gap-4">
                     <div className="space-y-2">
                       <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#64748B]">Cláusula 8.2 · Juros de mora</p>
@@ -310,13 +340,13 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                         ))}
                       </div>
                     </div>
-                    <div className="flex items-center justify-between text-xs">
+                    <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="text-[#475569]">4 de 5 leituras concordam</span>
-                      <span className="rounded-full border px-2 py-0.5 font-semibold bg-[#ECFDF5] text-[#047857] border-[#6EE7B7]">80% · liberada</span>
+                      <span className="shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 font-semibold bg-[#ECFDF5] text-[#047857] border-[#6EE7B7]">80% · liberada</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs">
+                    <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="text-[#475569]">3 de 5 leituras concordam</span>
-                      <span className="rounded-full border px-2 py-0.5 font-semibold bg-[#EEF2FF] text-[#4338CA] border-[#A5B4FC]">vai para conferência</span>
+                      <span className="shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 font-semibold bg-[#EEF2FF] text-[#4338CA] border-[#A5B4FC]">vai para conferência</span>
                     </div>
                   </div>
                   <div className="px-3 pt-5 pb-4 space-y-2.5">
@@ -329,7 +359,7 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                   </div>
                 </motion.article>
 
-                <motion.article {...fadeUp} transition={{ duration: 0.7, delay: 0.1, ease }} className="rounded-3xl bg-white border border-[#E2E8F0] p-3 shadow-[0_12px_32px_-24px_rgba(10,25,47,0.4)]">
+                <motion.article {...fadeUp} transition={{ duration: 0.7, delay: 0.1, ease }} className="min-w-0 rounded-3xl bg-white border border-[#E2E8F0] p-3 shadow-[0_12px_32px_-24px_rgba(10,25,47,0.4)]">
                   <ol className="h-52 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 flex flex-col justify-center gap-2" aria-label="Ordem das regras">
                     {RULES.map((rule, i) => (
                       <motion.li
@@ -340,11 +370,11 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: 0.15 + i * 0.1, ease }}
                       >
-                        <span className="flex items-center gap-2 text-[#334155]">
-                          <span className="font-mono text-[11px] font-semibold text-[#1E3A8A] w-8">{rule.code}</span>
+                        <span className="flex min-w-0 items-center gap-2 text-[#334155]">
+                          <span className="shrink-0 font-mono text-[11px] font-semibold text-[#1E3A8A] w-8">{rule.code}</span>
                           {rule.name}
                         </span>
-                        <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${rule.tone}`}>{rule.result}</span>
+                        <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${rule.tone}`}>{rule.result}</span>
                       </motion.li>
                     ))}
                   </ol>
@@ -358,7 +388,7 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                   </div>
                 </motion.article>
 
-                <motion.article {...fadeUp} transition={{ duration: 0.7, delay: 0.2, ease }} className="rounded-3xl bg-white border border-[#E2E8F0] p-3 shadow-[0_12px_32px_-24px_rgba(10,25,47,0.4)]">
+                <motion.article {...fadeUp} transition={{ duration: 0.7, delay: 0.2, ease }} className="min-w-0 rounded-3xl bg-white border border-[#E2E8F0] p-3 shadow-[0_12px_32px_-24px_rgba(10,25,47,0.4)]">
                   <div className="h-52 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 flex flex-col justify-center gap-3 font-mono text-[11px] text-[#334155]">
                     {[
                       ['14:02', 'PORTAO_ESTATISTICO', 'leitura confirmada'],
@@ -368,15 +398,17 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                     ].map(([time, event, detail], i) => (
                       <motion.div
                         key={event}
-                        className="flex items-center gap-3"
+                        className="flex items-baseline gap-3"
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: 0.2 + i * 0.15 }}
                       >
                         <span className="text-[#94A3B8]">{time}</span>
-                        <span className="font-semibold text-[#0A192F]">{event}</span>
-                        <span className="ml-auto text-[#64748B] font-sans">{detail}</span>
+                        <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3">
+                          <span className="font-semibold text-[#0A192F] break-all">{event}</span>
+                          <span className="text-[#64748B] font-sans">{detail}</span>
+                        </span>
                       </motion.div>
                     ))}
                   </div>
@@ -394,7 +426,7 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
           </section>
 
           {/* Módulos */}
-          <section id="modulos" ref={modulesRef} className="scroll-mt-20 relative overflow-hidden py-24 sm:py-28 bg-[#EEF2F7]">
+          <section id="modulos" ref={modulesRef} className="scroll-mt-20 relative overflow-hidden py-20 sm:py-28 bg-[#EEF2F7]">
             <motion.div
               aria-hidden="true"
               style={{ y: reduce ? 0 : shapeY1 }}
@@ -419,8 +451,8 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
           </section>
 
           {/* Qualidade */}
-          <section id="qualidade" className="scroll-mt-20 py-24 sm:py-32">
-            <div className="max-w-6xl mx-auto px-6 space-y-12">
+          <section id="qualidade" className="scroll-mt-20 py-20 sm:py-32">
+            <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-12">
               <motion.div {...fadeUp} className="max-w-3xl mx-auto text-center space-y-5">
                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1E3A8A]">Portão estatístico</span>
                 <h2 className="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.1] tracking-[-0.01em] text-[#0A192F] text-balance">
@@ -434,11 +466,11 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
 
               <motion.div
                 {...fadeUp}
-                className="rounded-[28px] bg-[#0A192F] text-white p-8 sm:p-12 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10 lg:gap-14 shadow-[0_32px_64px_-32px_rgba(10,25,47,0.7)]"
+                className="rounded-[28px] bg-[#0A192F] text-white p-6 sm:p-12 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10 lg:gap-14 shadow-[0_32px_64px_-32px_rgba(10,25,47,0.7)]"
               >
                 <div className="flex flex-col justify-between gap-8 lg:border-r lg:border-white/10 lg:pr-12">
                   <div>
-                    <p className="font-editorial text-7xl sm:text-8xl font-semibold leading-none">1,5%</p>
+                    <p className="font-editorial text-6xl min-[400px]:text-7xl sm:text-8xl font-semibold leading-none">1,5%</p>
                     <p className="mt-3 text-sm text-[#BFDBFE] max-w-[28ch]">
                       limite superior de erro com 95% de confiança, depois de 200 leituras conferidas sem nenhum erro
                     </p>
@@ -449,7 +481,7 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
                   {QUALITY_BARS.map((bar, i) => (
                     <div key={bar.label} className="space-y-2.5">
                       <div className="flex items-baseline justify-between gap-4 text-sm">
-                        <span className="text-[#CBD5E1]">{bar.label}</span>
+                        <span className="min-w-0 text-[#CBD5E1]">{bar.label}</span>
                         <span className="font-semibold whitespace-nowrap">{bar.display}</span>
                       </div>
                       <div className="h-2 rounded-full bg-white/10 overflow-hidden">
@@ -485,8 +517,8 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
           </section>
 
           {/* Perfis */}
-          <section id="perfis" className="scroll-mt-20 pb-24 sm:pb-32">
-            <div className="max-w-6xl mx-auto px-6 space-y-12">
+          <section id="perfis" className="scroll-mt-20 pb-20 sm:pb-32">
+            <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-12">
               <motion.div {...fadeUp} className="max-w-3xl mx-auto text-center space-y-5">
                 <h2 className="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.1] tracking-[-0.01em] text-[#0A192F] text-balance">
                   Cada perfil vê <span className="text-[#1E3A8A]/70">só a sua carteira</span>
@@ -529,10 +561,10 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
           </section>
 
           {/* CTA */}
-          <section className="pb-24 sm:pb-32 px-6">
+          <section className="pb-20 sm:pb-32 px-5 sm:px-6">
             <motion.div
               {...fadeUp}
-              className="max-w-5xl mx-auto rounded-[32px] bg-white border border-[#E2E8F0] px-6 py-16 sm:px-16 sm:py-20 text-center space-y-8 shadow-[0_24px_56px_-36px_rgba(10,25,47,0.5)]"
+              className="max-w-5xl mx-auto rounded-[32px] bg-white border border-[#E2E8F0] px-5 py-12 sm:px-16 sm:py-20 text-center space-y-8 shadow-[0_24px_56px_-36px_rgba(10,25,47,0.5)]"
             >
               <BookOpen className="w-6 h-6 mx-auto text-[#1E3A8A]" aria-hidden="true" />
               <h2 className="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.1] text-[#0A192F] text-balance">
@@ -552,14 +584,14 @@ export function LandingPage({ isAuthenticated, onEnter }: LandingPageProps) {
               <SpinalMark inverted />
               <span>© 2026 Spinal</span>
             </div>
-            <nav aria-label="Rodapé" className="flex items-center gap-5">
+            <nav aria-label="Rodapé" className="flex flex-wrap items-center justify-center gap-x-5">
               {NAV.slice(0, 3).map((item) => (
-                <button key={item.id} type="button" onClick={() => goTo(item.id)} className="hover:text-[#0A192F] transition-colors cursor-pointer">
+                <button key={item.id} type="button" onClick={() => goTo(item.id)} className="h-11 hover:text-[#0A192F] transition-colors cursor-pointer">
                   {item.label}
                 </button>
               ))}
-              <button type="button" onClick={onEnter} className="font-semibold text-[#1E3A8A] hover:text-[#0A192F] transition-colors cursor-pointer">
-                Entrar
+              <button type="button" onClick={onEnter} className="h-11 font-semibold text-[#1E3A8A] hover:text-[#0A192F] transition-colors cursor-pointer">
+                {isAuthenticated ? 'Abrir' : 'Entrar'}
               </button>
             </nav>
           </div>

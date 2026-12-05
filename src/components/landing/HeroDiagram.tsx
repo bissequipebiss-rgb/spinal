@@ -66,7 +66,8 @@ export function HeroDiagram() {
               transition={{ duration: 0.6, delay: 0.5 + i * 0.25, ease }}
             />
             {!reduce && (
-              <circle r={3.5} fill="#1E3A8A">
+              <circle r={3.5} fill="#1E3A8A" opacity={0}>
+                <set attributeName="opacity" to="1" begin={`${1.6 + i * 0.4}s`} />
                 <animateMotion
                   dur="3.2s"
                   begin={`${1.6 + i * 0.4}s`}
