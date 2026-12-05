@@ -1,0 +1,6 @@
+{
+  "name": "Vige — Governança Temporal do Conhecimento Jurídico",
+  "description": "Plataforma de governança temporal do conhecimento jurídico, matriz de vigência contratual, cofre de exceções e auditoria determinística para escritórios de advocacia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
