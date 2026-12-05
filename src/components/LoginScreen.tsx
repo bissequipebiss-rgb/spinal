@@ -114,13 +114,22 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
   return (
     <div className="min-h-screen grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] bg-[#F4F7FB] text-[#0F172A]">
       <aside className="hidden lg:flex flex-col justify-between gap-10 bg-[#0A192F] text-white px-12 xl:px-16 py-10">
-        <div className="flex items-center gap-3">
-          <SpinalMark className="text-lg" />
-          <span className="text-xs text-[#93C5FD] border-l border-white/15 pl-3 leading-snug">
-            Governança temporal do
-            <br />
-            conhecimento jurídico
-          </span>
+        <div className="flex items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <SpinalMark className="text-lg" />
+            <span className="text-xs text-[#93C5FD] border-l border-white/15 pl-3 leading-snug">
+              Governança temporal do
+              <br />
+              conhecimento jurídico
+            </span>
+          </div>
+          <a
+            href="#/conheca"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 h-9 text-xs font-semibold text-white hover:bg-white hover:text-[#0A192F] transition-colors"
+          >
+            Conheça o Spinal
+            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
         </div>
 
         <div className="space-y-8 max-w-xl">
@@ -400,6 +409,13 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
               </button>
             </form>
           </section>
+
+          <p className="text-sm text-center text-[#475569]">
+            Ainda não conhece o Spinal?{' '}
+            <a href="#/conheca" className="font-semibold text-[#1E3A8A] hover:text-[#0A192F] underline-offset-4 hover:underline">
+              Veja a apresentação
+            </a>
+          </p>
 
           <p className="flex items-center justify-center gap-1.5 text-xs text-[#64748B] text-center">
             <ShieldCheck className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" />
