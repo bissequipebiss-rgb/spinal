@@ -387,6 +387,8 @@ O selo de Pendências do dia está fixo em `5` em `App.tsx`. Ele deve passar a u
 - `GET /contracts/:id/processing` → `{ "status": "queued" | "extracting" | "reading" | "ready" | "failed", "progress": 0..1 }`.
 - Ao chegar em `ready`, o contrato aparece em `/matrix` e `/review-desk`.
 
+**Referência no frontend (até o backend existir):** o botão "Enviar contratos" em Pendências do dia lê o PDF no navegador com `pdfjs-dist` (`src/engine/pdfText.ts`) e roda `src/engine/contractAnalyzer.ts`, que separa as cláusulas por número e página, extrai partes, vigência, aviso prévio e valor, e gera os itens P1–P6 com trecho e redação sugerida. O backend deve devolver o mesmo formato de `SpinalContract` (inclusive `paginas[].clausulas[]` com o texto real e `pdfUrl` para o arquivo original). Os 4 PDFs de exemplo ficam em `public/contratos/` e servem de casos de teste (`src/engine/contractAnalyzer.test.ts`). PDFs sem texto selecionável (digitalizados) são recusados; OCR fica com o backend.
+
 ---
 
 ## 7. Regras de negócio que o servidor executa

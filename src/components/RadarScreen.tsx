@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Search,
   FileText,
@@ -13,6 +13,8 @@ import {
   Check,
   FileSearch,
   Sparkles,
+  Upload,
+  X,
 } from 'lucide-react';
 import {
   GovernanceState,
@@ -24,7 +26,9 @@ import {
   PERSONA_PROFILES,
 } from '../engine/governanceEngine';
 import {
-  SPINAL_DATA,
+  SEED_SOURCES,
+  HOJE_ISO,
+  buildSpinalData,
   SpinalContractItem,
   buscar,
   resumoLocal,
@@ -32,6 +36,9 @@ import {
   formatarBrlAnual,
 } from '../engine/spinalSearchEngine';
 import { SpinalPdfDocumentView } from './SpinalPdfDocumentView';
+import { analyzeContract, type ContractSource } from '../engine/contractAnalyzer';
+import { loadUploads, registerPdfFile, saveUploads } from '../engine/contractStore';
+import { extractPdfPages } from '../engine/pdfText';
 
 export type RadarDrilldownTab =
   | 'TOTAL_CONTRATOS'
@@ -73,8 +80,8 @@ interface RadarScreenProps {
 const SUGESTOES_ATALHO = [
   'Alfa Alimentos: o que não está válido?',
   'Juros de mora e Lei 14.905 nos contratos',
-  'Cláusulas ausentes ou pendentes de LGPD',
-  'Beta Logística: foro e problemas',
+  'Incidente com dados pessoais (LGPD)',
+  'Embalix: foro e problemas',
 ];
 
 /**
@@ -121,6 +128,60 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
     return match ? match[1] : null;
   });
   const [focusedTrecho, setFocusedTrecho] = useState<string | null>(null);
+  const [uploads, setUploads] = useState<ContractSource[]>(() => loadUploads());
+  const [uploadStatus, setUploadStatus] = useState<{ state: 'idle' | 'loading' | 'done' | 'error'; lines: string[] }>({
+    state: 'idle',
+    lines: [],
+  });
+  const [dragOver, setDragOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const data = useMemo(() => buildSpinalData([...SEED_SOURCES, ...uploads]), [uploads]);
+  const canUpload = activeRole !== 'COMERCIAL';
+
+  const handleUpload = async (files: FileList | File[] | null) => {
+    const list = files ? Array.from(files) : [];
+    if (list.length === 0) return;
+    setUploadStatus({ state: 'loading', lines: [`Lendo ${list.length} ${list.length === 1 ? 'arquivo' : 'arquivos'}…`] });
+    const added: ContractSource[] = [];
+    const lines: string[] = [];
+    let failed = 0;
+    for (const file of list) {
+      if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') {
+        lines.push(`${file.name}: envie o contrato em PDF.`);
+        failed++;
+        continue;
+      }
+      try {
+        const pages = await extractPdfPages(file);
+        if (!pages.join('').trim()) {
+          lines.push(`${file.name}: o PDF não tem texto selecionável (pode ser uma digitalização).`);
+          failed++;
+          continue;
+        }
+        const source = { fileName: file.name, pages, pdfUrl: registerPdfFile(file.name, file) };
+        const { contrato } = analyzeContract(source, HOJE_ISO);
+        added.push(source);
+        lines.push(
+          `${contrato.id} · ${contrato.fornecedor}: ${contrato.itens.length} ${contrato.itens.length === 1 ? 'ponto' : 'pontos'} para revisar.`
+        );
+      } catch {
+        lines.push(`${file.name}: não foi possível ler o arquivo.`);
+        failed++;
+      }
+    }
+    if (added.length > 0) {
+      const next = [...uploads.filter((u) => !added.some((a) => a.fileName === u.fileName)), ...added];
+      setUploads(next);
+      saveUploads(next);
+    }
+    setUploadStatus({ state: added.length === 0 && failed > 0 ? 'error' : 'done', lines });
+  };
+
+  const removeUpload = (fileName: string) => {
+    const next = uploads.filter((u) => u.fileName !== fileName);
+    setUploads(next);
+    saveUploads(next);
+  };
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -149,7 +210,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
   };
 
   // Resultado determinístico da busca local
-  const resultadoBusca = buscar(submittedQuery, SPINAL_DATA);
+  const resultadoBusca = buscar(submittedQuery, data);
   const textoResumoLocal = resumoLocal(resultadoBusca);
   const respostaCompleta = gerarRespostaSintese(resultadoBusca);
 
@@ -190,11 +251,11 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
 
   // Se a rota #c-<ID> estiver ativa, exibe a tela Documento (2 colunas: pendências + PDF canvas)
   if (hashContractId) {
-    const contratoAlvo = SPINAL_DATA.contratos.find((c) => c.id === hashContractId);
+    const contratoAlvo = data.contratos.find((c) => c.id === hashContractId);
     if (contratoAlvo) {
       const clienteAlvo =
-        SPINAL_DATA.clientes.find((cl) => cl.id === contratoAlvo.cliente) ||
-        SPINAL_DATA.clientes[0];
+        data.clientes.find((cl) => cl.id === contratoAlvo.cliente) ||
+        data.clientes[0];
       return (
         <SpinalPdfDocumentView
           key={contratoAlvo.id}
@@ -214,27 +275,31 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
     }
   }
 
+  const proximoVencimento = [...data.contratos]
+    .filter((c) => c.dias_para_vencer >= 0)
+    .sort((a, b) => a.dias_para_vencer - b.dias_para_vencer)[0];
+
   // Contagens para os 3 KPIs
-  const totalContratosEmRevisao = SPINAL_DATA.contratos.length;
-  const totalClientes = SPINAL_DATA.clientes.length;
-  const todosItensAlerta = SPINAL_DATA.contratos.flatMap((c) =>
+  const totalContratosEmRevisao = data.contratos.length;
+  const totalClientes = data.clientes.length;
+  const todosItensAlerta = data.contratos.flatMap((c) =>
     c.itens
       .filter((i) => i.tipo !== 'coberta')
       .map((item) => ({
         contrato: c,
         cliente:
-          SPINAL_DATA.clientes.find((cl) => cl.id === c.cliente) || SPINAL_DATA.clientes[0],
+          data.clientes.find((cl) => cl.id === c.cliente) || data.clientes[0],
         item,
       }))
   );
-  const totalPendenciasCriticas = SPINAL_DATA.contratos.reduce(
+  const totalPendenciasCriticas = data.contratos.reduce(
     (acc, c) =>
       acc + c.itens.filter((i) => i.tipo === 'invalida' || i.tipo === 'ausente').length,
     0
   );
-  const posicoesSuspeitas = SPINAL_DATA.posicoes.filter((p) => p.suspeita);
+  const posicoesSuspeitas = data.posicoes.filter((p) => p.suspeita);
 
-  const contratosOrdenadosPorPendencia = [...SPINAL_DATA.contratos].sort((a, b) => {
+  const contratosOrdenadosPorPendencia = [...data.contratos].sort((a, b) => {
     const pendA = a.itens.filter((i) => i.tipo === 'invalida' || i.tipo === 'ausente').length;
     const pendB = b.itens.filter((i) => i.tipo === 'invalida' || i.tipo === 'ausente').length;
     return pendB - pendA;
@@ -284,19 +349,108 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
             </h1>
           </div>
           <div className="mt-1 text-xs text-[#475569] font-medium">
-            {SPINAL_DATA.escritorio} · {SPINAL_DATA.hoje}
+            {data.escritorio} · {data.hoje}
           </div>
         </div>
 
-        {/* Destaque do prazo mais próximo */}
-        <button
-          type="button"
-          onClick={() => abrirDocumentoContrato('C001', 'renovação automática por 12 meses')}
-          className="px-3.5 py-1.5 rounded-full bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FDA4AF] text-xs font-semibold text-[#E11D48] flex items-center gap-2 transition-colors cursor-pointer"
+        {/* Próximo vencimento e envio de contratos */}
+        <div className="flex flex-wrap items-center gap-2">
+          {proximoVencimento && (
+            <button
+              type="button"
+              onClick={() => abrirDocumentoContrato(proximoVencimento.id)}
+              className="h-9 px-3.5 rounded-full bg-[#FFFBEB] hover:bg-[#FEF3C7] text-xs font-medium text-[#B45309] flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <CalendarClock className="w-3.5 h-3.5" />
+              <span>
+                Próximo vencimento: {proximoVencimento.id} · {proximoVencimento.fornecedor.split(' ')[0]} em{' '}
+                {proximoVencimento.dias_para_vencer} dias
+              </span>
+            </button>
+          )}
+          {canUpload && (
+            <>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="h-9 px-4 rounded-full bg-[#0A192F] hover:bg-[#1E3A8A] text-white text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span>Enviar contratos</span>
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/pdf,.pdf"
+                multiple
+                className="sr-only"
+                aria-label="Selecionar contratos em PDF"
+                onChange={(e) => {
+                  void handleUpload(e.target.files);
+                  e.target.value = '';
+                }}
+              />
+            </>
+          )}
+        </div>
+
+      {canUpload && (
+        <section
+          aria-label="Envio de contratos"
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragOver(true);
+          }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragOver(false);
+            void handleUpload(e.dataTransfer.files);
+          }}
+          className={`rounded-2xl border border-dashed px-5 py-4 text-xs transition-colors ${
+            dragOver ? 'border-[#1E3A8A] bg-[#EFF6FF]' : 'border-[#CBD5E1] bg-white'
+          }`}
         >
-          <CalendarClock className="w-3.5 h-3.5" />
-          <span>Prazo mais próximo: C001 (Alfa Alimentos) vence em 9 dias →</span>
-        </button>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[#475569]">
+              Arraste os PDFs dos contratos para cá. O Spinal extrai as cláusulas e confere cada uma com o playbook.
+            </p>
+            <span className="text-[#94A3B8]">
+              {data.contratos.length} {data.contratos.length === 1 ? 'contrato' : 'contratos'} na base
+            </span>
+          </div>
+          {uploadStatus.state !== 'idle' && (
+            <ul
+              role="status"
+              className={`mt-3 space-y-1 ${
+                uploadStatus.state === 'error' ? 'text-[#BE123C]' : uploadStatus.state === 'loading' ? 'text-[#475569]' : 'text-[#047857]'
+              }`}
+            >
+              {uploadStatus.lines.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          )}
+          {uploads.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-[#64748B]">Enviados por você:</span>
+              {uploads.map((u) => (
+                <span key={u.fileName} className="inline-flex items-center gap-1 h-7 pl-3 pr-1 rounded-full bg-[#F1F5F9] text-[#334155]">
+                  {u.fileName}
+                  <button
+                    type="button"
+                    onClick={() => removeUpload(u.fileName)}
+                    aria-label={`Remover ${u.fileName}`}
+                    className="w-5 h-5 inline-flex items-center justify-center rounded-full hover:bg-[#E2E8F0] cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
       </div>
 
       {/* 2. HERO: "O que você precisa conferir hoje?" + 4 Sugestões de Atalho */}
@@ -391,9 +545,11 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
               <span className="text-2xl font-editorial font-semibold text-[#0A192F] tabular-nums">
                 {totalContratosEmRevisao}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FFF1F2] text-[#E11D48] text-[11px] font-bold whitespace-nowrap">
-                1 vence em 9d
-              </span>
+              {proximoVencimento && (
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FFFBEB] text-[#B45309] text-[11px] font-bold whitespace-nowrap">
+                  próximo vence em {proximoVencimento.dias_para_vencer}d
+                </span>
+              )}
             </div>
           </div>
 
@@ -435,7 +591,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
                 {totalClientes}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1E3A8A] text-[11px] font-semibold whitespace-nowrap">
-                4 carteiras ativas
+                {totalClientes === 1 ? '1 carteira ativa' : `${totalClientes} carteiras ativas`}
               </span>
             </div>
           </div>
@@ -765,8 +921,8 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
             <div className="divide-y divide-[#E2E8F0]">
               {contratosOrdenadosPorPendencia.map((c) => {
                 const cli =
-                  SPINAL_DATA.clientes.find((cl) => cl.id === c.cliente) ||
-                  SPINAL_DATA.clientes[0];
+                  data.clientes.find((cl) => cl.id === c.cliente) ||
+                  data.clientes[0];
                 const numPendencias = c.itens.filter(
                   (i) => i.tipo === 'invalida' || i.tipo === 'ausente'
                 ).length;
@@ -847,8 +1003,8 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
           {/* MODO B: CLIENTES E SEUS CONTRATOS */}
           {painelAtivo === 'CLIENTES' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {SPINAL_DATA.clientes.map((cli) => {
-                const contratosCli = SPINAL_DATA.contratos.filter((c) => c.cliente === cli.id);
+              {data.clientes.map((cli) => {
+                const contratosCli = data.contratos.filter((c) => c.cliente === cli.id);
                 const valorTotal = contratosCli.reduce((acc, c) => acc + c.valor_anual, 0);
 
                 return (
@@ -928,7 +1084,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
                 >
                   Todos ({todosItensAlerta.length})
                 </button>
-                {SPINAL_DATA.clientes.map((cli) => {
+                {data.clientes.map((cli) => {
                   const countCli = todosItensAlerta.filter(
                     (a) => a.cliente.id === cli.id
                   ).length;
@@ -1001,7 +1157,7 @@ export const RadarScreen: React.FC<RadarScreenProps> = ({
           Escritório, clientes, contratos e decisões são fictícios, criados para o Hackathon BLIS
           II.
         </p>
-        <span>{SPINAL_DATA.escritorio} · Spinal v2.6</span>
+        <span>{data.escritorio} · Spinal v2.6</span>
       </footer>
     </div>
   );

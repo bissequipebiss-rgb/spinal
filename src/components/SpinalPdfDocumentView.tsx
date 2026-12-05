@@ -95,7 +95,8 @@ const PdfPageCanvas: React.FC<{
   activeTrecho?: string | null;
   canvasRef?: (el: HTMLCanvasElement | null) => void;
   appliedClauses?: Set<string>;
-}> = ({ page, contractId, activeClauseNumber, activeTrecho, canvasRef, appliedClauses }) => {
+  fileName?: string;
+}> = ({ page, contractId, activeClauseNumber, activeTrecho, canvasRef, appliedClauses, fileName }) => {
   const internalRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -151,12 +152,12 @@ const PdfPageCanvas: React.FC<{
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 13px Inter, system-ui, sans-serif';
-    ctx.fillText('LINS & MORAES ADVOGADOS · MESA DE REVISÃO SPINAL', 36, 40);
+    ctx.fillText('LINS & MORAES ADVOGADOS · SPINAL', 36, 40);
 
     ctx.fillStyle = '#93C5FD';
     ctx.font = '11px JetBrains Mono, monospace';
     ctx.fillText(
-      `ARQUIVO: contratos/${contractId}.pdf   |   PÁGINA ${page.numeroPagina}`,
+      `ARQUIVO: ${fileName ?? `${contractId}.pdf`}   |   PÁGINA ${page.numeroPagina}`,
       36,
       58
     );
@@ -268,11 +269,11 @@ const PdfPageCanvas: React.FC<{
     ctx.fillStyle = '#64748B';
     ctx.font = '11px Inter, system-ui, sans-serif';
     ctx.fillText(
-      `Documento simulado em Canvas (pdf.js compatível) · Lins & Moraes Advogados · Hackathon BLIS II`,
+      `Texto extraído de ${fileName ?? `${contractId}.pdf`} · página ${page.numeroPagina}`,
       36,
       logicalHeight - 28
     );
-  }, [page, contractId, activeClauseNumber, activeTrecho, appliedClauses]);
+  }, [page, contractId, activeClauseNumber, activeTrecho, appliedClauses, fileName]);
 
   return (
     <canvas
@@ -925,7 +926,13 @@ export const SpinalPdfDocumentView: React.FC<SpinalPdfDocumentViewProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
             <span className="flex items-center gap-2 font-medium text-[#0A192F]">
               <FileText className="w-4 h-4 text-[#1E3A8A]" />
-              {contrato.pdf}
+              {contrato.pdfUrl ? (
+                <a href={contrato.pdfUrl} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline hover:text-[#1E3A8A]">
+                  {contrato.pdf}
+                </a>
+              ) : (
+                contrato.pdf
+              )}
               <span className="text-[#64748B] font-normal">
                 · {contrato.paginas.length} {contrato.paginas.length === 1 ? 'página' : 'páginas'}
               </span>
@@ -944,6 +951,7 @@ export const SpinalPdfDocumentView: React.FC<SpinalPdfDocumentViewProps> = ({
                 activeClauseNumber={localizacao.clausulaNumero}
                 activeTrecho={activeTrecho}
                 appliedClauses={aplicadas}
+                fileName={contrato.pdf}
                 canvasRef={(el) => {
                   pageCanvasRefs.current[pag.numeroPagina] = el;
                 }}

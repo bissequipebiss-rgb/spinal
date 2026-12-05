@@ -2,7 +2,7 @@
 
 Plataforma para escritórios de advocacia acompanharem a vigência das cláusulas contratuais frente ao **Playbook** do escritório, à **legislação** e às **exceções** aprovadas pelos sócios. A leitura das cláusulas por IA passa por um **portão estatístico** (5 leituras independentes + calibração Clopper-Pearson) antes de qualquer regra jurídica ser aplicada.
 
-> **Estado atual:** protótipo **somente frontend**. Todos os dados estão fixos no código (`src/engine/*.ts`), o estado vive em memória no navegador e o login é de demonstração. O guia para o time de backend está em [`docs/BACKEND.md`](docs/BACKEND.md).
+> **Estado atual:** protótipo **somente frontend**. Os contratos das Pendências do dia vêm de PDFs (4 exemplos em `public/contratos/`, mais os que o usuário envia pelo botão "Enviar contratos"); os demais dados estão fixos no código (`src/engine/*.ts`), o estado vive em memória no navegador e o login é de demonstração. O guia para o time de backend está em [`docs/BACKEND.md`](docs/BACKEND.md).
 
 ## Stack
 
@@ -41,7 +41,10 @@ src/
 ├── engine/
 │   ├── governanceEngine.ts      # Tipos de domínio, dados seed, RBAC, motor de regras, portão estatístico,
 │   │                            # priorização de alertas, chance de aprovação, agente investigativo
-│   └── spinalSearchEngine.ts    # Dataset da Pendências do dia + busca determinística em linguagem natural
+│   ├── spinalSearchEngine.ts    # Base das Pendências do dia (montada dos PDFs) + busca em linguagem natural
+│   ├── contractAnalyzer.ts      # Lê o texto do PDF: cláusulas, partes, vigência e pontos P1–P6
+│   ├── pdfText.ts / contractStore.ts  # Extração no navegador (pdfjs) e contratos enviados (localStorage)
+├── data/contractFixtures.ts     # Texto extraído dos PDFs de exemplo (npm run fixtures)
 └── components/
     ├── LoginScreen.tsx
     ├── RadarScreen.tsx              # Pendências do dia (busca, pendências por contrato/cliente)
